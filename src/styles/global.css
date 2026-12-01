@@ -2836,3 +2836,6 @@ h3 {
 .guide .source-note {
   color: #a59a8c;
 }
+
+.preview-install-commands { min-width: 0; max-width: 100%; }
+.preview-install-commands pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; padding: 1rem; }

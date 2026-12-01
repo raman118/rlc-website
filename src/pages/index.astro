@@ -257,6 +257,16 @@ const docIcons = [Download, Play, Wrench, Code2];
       </div>
       <div class="download-shell" data-reveal>
         <Downloads client:load />
+        <aside class="preview-install-commands" aria-label="Preview installation commands">
+          <h3>Preview install commands</h3>
+          <p>For a future approved 0.1.0 release. These assets are not published yet; release status remains NO-GO. macOS installation is deferred.</p>
+          <p>Linux network install · preview</p>
+          <pre><code>curl -fsSL https://github.com/raman118/rlc/releases/download/v0.1.0/rlc-install.sh | sh -s -- --version 0.1.0</code></pre>
+          <p>Windows PowerShell install · preview</p>
+          <pre><code>{"& ([scriptblock]::Create((Invoke-WebRequest 'https://github.com/raman118/rlc/releases/download/v0.1.0/rlc-install.ps1').Content)) -Version 0.1.0"}</code></pre>
+          <p>Linux offline install · preview, after downloading the archive and SHA256SUMS</p>
+          <pre><code>sh rlc-install.sh --archive rlc-0.1.0-linux-x86_64.tar.gz --checksums SHA256SUMS</code></pre>
+        </aside>
       </div>
       <div class="download-fineprint">
         <ShieldCheck size={16} />
