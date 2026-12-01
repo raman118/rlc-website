@@ -1,0 +1,22 @@
+{
+  "inspectedAt": "2026-12-01",
+  "checkoutBaseCommit": "3a7b902ae73c6c91726e91296b2ff48db10ae33a",
+  "note": "Inspected local RLC checkout includes pre-existing uncommitted distribution and documentation changes. Public GitHub HEAD differs. These copies preserve the exact inspected evidence without implying those changes have been published. Source repository was read-only.",
+  "files": {
+    "README.md": "a4f3aa65684755439dda16ff365b4108d48bdb7736b3b67c85ccfb360d27dd78",
+    "LICENSE": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+    "CONTRIBUTING.md": "a2c3b3563bd0b73d01602c4a28cd1093512e08f535df4b590c89e61e201c38af",
+    "CODE_OF_CONDUCT.md": "240c243eb4164d787f8238b5296cafbfa935a775994c17037038aba331e1df4b",
+    "SECURITY.md": "1f8026fcd5c6c8edf1a13b88a774c0f967646540269659013757397871ff63cf",
+    "ROADMAP.md": "2c306324607f4bd033ced3dcd785b660f7a7e8c06f73adec63fdb59444bf42a4",
+    "CHANGELOG.md": "a9e83aa94feab2add216696b1edad8fc8d2a3c3701693203fd1991abeed343f0",
+    "MAINTAINERS.md": "2b2a29cb1eb48a5951d287a407dc983d48f74334deb9f6390372a48f67fe5175",
+    "docs/README.md": "3392c4c01a6f5e86594a03ea3a5eb219d9572c264b85d340dd2163cea375c4dd",
+    "docs/USER_GUIDE.md": "1738018ff8959193f7eac5413bfa7393bc5c57a59e9471b494e098b8a89c54f3",
+    "docs/DEVELOPMENT.md": "1211591fafb31eb1faf6e463a4796a82bf42a63e3da5bdbf7407939dbdd2ced4",
+    "docs/DISTRIBUTION.md": "242e4293148ef3e456187c508e7980d790dffffd163eabf9fa673768d57da186",
+    "docs/ARCHITECTURE.md": "cf86e2dc4622142e81b5402c88109ad5e52eb695fdf768d1baa1180041f9201d",
+    "docs/PRODUCTION_READINESS.md": "87d34a16a01d66e5a86e35226299bbec4ef8638cd2ef796248adddf3da502561",
+    "docs/TROUBLESHOOTING.md": "c0eaad2eaf388febd642ab66df37a0911ec0eeeef0a8c1b25718645346ace745"
+  }
+}
