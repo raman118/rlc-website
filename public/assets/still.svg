@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#252536"/><stop offset=".5" stop-color="#9f7462"/><stop offset="1" stop-color="#f6bc77"/></linearGradient>
+ <linearGradient id="back" x1="0" x2="1" y2=".7"><stop stop-color="#a16949"/><stop offset=".55" stop-color="#c98c54"/><stop offset="1" stop-color="#dca16b"/></linearGradient>
+ <linearGradient id="front" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#e6a567"/><stop offset=".32" stop-color="#a15d35"/><stop offset="1" stop-color="#301f22"/></linearGradient>
+ <linearGradient id="shade" x1="0" x2="1" y2="1"><stop stop-color="#4d3433"/><stop offset="1" stop-color="#181b26"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#ffc986" stop-opacity=".45"/><stop offset="1" stop-color="#e6ad72" stop-opacity="0"/></radialGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".085"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+</defs>
+<g filter="url(#grain)"><path fill="url(#sky)" d="M0 0h1600v900H0z"/><ellipse cx="1130" cy="365" rx="630" ry="380" fill="url(#haze)"/><circle cx="1130" cy="306" r="58" fill="#ffe6ad"/>
+<path d="M0 537Q190 478 390 510T770 498Q1110 407 1600 489V900H0" fill="#9b7761"/>
+<path d="M0 638Q250 484 540 550Q833 630 1030 541Q1320 422 1600 489V900H0" fill="url(#back)"/>
+<path d="M0 773Q207 629 523 658Q803 702 1003 595Q1260 455 1600 492Q1394 527 1210 690Q1075 813 1035 900H0" fill="url(#shade)"/>
+<path d="M0 792Q301 860 589 775Q855 693 1004 595Q1170 501 1418 485Q1161 548 1024 743Q954 847 926 900H0" fill="url(#front)"/>
+<path d="M1004 595Q1184 496 1418 485" fill="none" stroke="#f8cd94" stroke-opacity=".55" stroke-width="2"/>
+<path d="M0 878Q308 916 570 833M0 860Q300 906 586 817M0 844Q299 884 620 797M0 830Q280 869 635 781" fill="none" stroke="#edbb82" stroke-opacity=".08" stroke-width="2"/>
+</g></svg>
