@@ -1,11 +1,16 @@
 ---
-import '@fontsource-variable/inter';
-import '../styles/global.css';
-import { Github, Menu } from 'lucide-react';
-import { source } from '../data/project';
-const { title = 'RLC — Your media. In its element.', description = 'Meet RLC, an open-source media player written in Rust. Explore verified Linux playback, subtitles, transparent benchmarks, and the architecture behind it.', path = '/' } = Astro.props;
+import "../styles/fonts.css";
+import "../styles/global.css";
+import { Github, Menu } from "lucide-react";
+import { source } from "../data/project";
+const {
+  title = "RLC — Your media. In its element.",
+  description = "Meet RLC, an open-source media player written in Rust. Explore verified Linux playback, subtitles, transparent benchmarks, and the architecture behind it.",
+  path = "/",
+} = Astro.props;
 const canonical = new URL(path, Astro.site);
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -19,39 +24,176 @@ const canonical = new URL(path, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/assets/social.png', Astro.site)} />
+    <meta
+      property="og:image"
+      content={new URL("/assets/social.png", Astro.site)}
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'RLC', applicationCategory: 'MultimediaApplication', operatingSystem: 'Linux', license: 'https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html', codeRepository: 'https://github.com/raman118/rlc', description })} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "RLC",
+        applicationCategory: "MultimediaApplication",
+        operatingSystem: "Linux",
+        license: "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+        codeRepository: "https://github.com/raman118/rlc",
+        description,
+      })}
+    />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <header class="site-header">
       <div class="nav-shell">
-        <a href="/" class="brand" aria-label="RLC home"><img src="/assets/rlc-icon.svg" alt="" width="34" height="34" /><span>rlc<span class="brand-period">.</span></span></a>
+        <a href="/" class="brand" aria-label="RLC home">
+          <img src="/assets/rlc-icon.svg" alt="" width="34" height="34" />
+          <span>
+            rlc<span class="brand-period">.</span>
+          </span>
+        </a>
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a><a href="/#features">Features</a><a href="/#downloads">Downloads</a><a href="/docs/" aria-current={path.startsWith('/docs') ? 'page' : undefined}>Documentation</a>
+          <a href="/" aria-current={path === "/" ? "page" : undefined}>
+            Home
+          </a>
+          <a href="/#features">Features</a>
+          <a href="/#downloads">Downloads</a>
+          <a
+            href="/docs/"
+            aria-current={path.startsWith("/docs") ? "page" : undefined}
+          >
+            Documentation
+          </a>
         </nav>
-        <a class="nav-github" href="https://github.com/raman118/rlc"><Github size={17} /> <span>GitHub</span></a>
-        <button class="menu-toggle icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><Menu size={23} /></button>
+        <a
+          class="nav-github"
+          aria-label="GitHub"
+          href="https://github.com/raman118/rlc"
+        >
+          <Github size={17} /> <span>GitHub</span>
+        </a>
+        <button
+          class="menu-toggle icon-button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <Menu size={23} />
+        </button>
       </div>
-      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden><a href="/">Home</a><a href="/#features">Features</a><a href="/#downloads">Downloads</a><a href="/docs/">Documentation</a><a href="https://github.com/raman118/rlc">GitHub</a></nav>
+      <nav
+        id="mobile-nav"
+        class="mobile-nav"
+        aria-label="Mobile navigation"
+        hidden
+      >
+        <a href="/">Home</a>
+        <a href="/#features">Features</a>
+        <a href="/#downloads">Downloads</a>
+        <a href="/docs/">Documentation</a>
+        <a href="https://github.com/raman118/rlc">GitHub</a>
+      </nav>
     </header>
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
     <footer class="site-footer wrap">
-      <div class="footer-top"><div><a href="/" class="brand"><img src="/assets/rlc-icon.svg" alt="" width="32" height="32" /><span>rlc.</span></a><p>Made for media.<br />Built in the open.</p></div><div class="footer-links"><div><span>Product</span><a href="/#features">Features</a><a href="/#downloads">Downloads</a><a href="/#performance">Benchmarks</a></div><div><span>Resources</span><a href="/docs/">Documentation</a><a href={source('ROADMAP.md')}>Roadmap</a><a href={source('CHANGELOG.md')}>Changelog</a></div><div><span>Community</span><a href="https://github.com/raman118/rlc">Source code</a><a href="https://github.com/raman118/rlc/issues">GitHub Issues</a><a href={source('CONTRIBUTING.md')}>Contribute</a></div></div></div>
-      <div class="footer-bottom"><span>An independent, open-source project by <a href="https://github.com/raman118">@raman118</a>.</span><a href="https://github.com/raman118/rlc/blob/main/LICENSE">LGPL-2.1-or-later</a><span>Built with Rust. Shared with everyone.</span></div>
+      <div class="footer-top">
+        <div>
+          <a href="/" class="brand">
+            <img src="/assets/rlc-icon.svg" alt="" width="32" height="32" />
+            <span>rlc.</span>
+          </a>
+          <p>
+            Made for media.
+            <br />
+            Built in the open.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <span>Product</span>
+            <a href="/#features">Features</a>
+            <a href="/#downloads">Downloads</a>
+            <a href="/#performance">Benchmarks</a>
+          </div>
+          <div>
+            <span>Resources</span>
+            <a href="/docs/">Documentation</a>
+            <a href={source("ROADMAP.md")}>Roadmap</a>
+            <a href={source("CHANGELOG.md")}>Changelog</a>
+          </div>
+          <div>
+            <span>Community</span>
+            <a href="https://github.com/raman118/rlc">Source code</a>
+            <a href="https://github.com/raman118/rlc/issues">GitHub Issues</a>
+            <a href={source("CONTRIBUTING.md")}>Contribute</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>
+          An independent, open-source project by{" "}
+          <a href="https://github.com/raman118">@raman118</a>.
+        </span>
+        <a href="https://github.com/raman118/rlc/blob/main/LICENSE">
+          LGPL-2.1-or-later
+        </a>
+        <span>Built with Rust. Shared with everyone.</span>
+      </div>
     </footer>
     <script>
-      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-      const menu = document.querySelector<HTMLElement>('#mobile-nav');
-      function closeMenu() { if (toggle && menu) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation'); } }
-      toggle?.addEventListener('click', () => { if (menu) { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); menu.hidden = !open; } });
-      menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .08 });
-        document.querySelectorAll('[data-reveal]').forEach(el => { el.classList.add('will-reveal'); observer.observe(el); });
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const menu = document.querySelector<HTMLElement>("#mobile-nav");
+      function closeMenu() {
+        if (toggle && menu) {
+          menu.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Open navigation");
+        }
+      }
+      toggle?.addEventListener("click", () => {
+        if (menu) {
+          const open = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation",
+          );
+          menu.hidden = !open;
+        }
+      });
+      menu
+        ?.querySelectorAll("a")
+        .forEach((a) => a.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          toggle?.getAttribute("aria-expanded") === "true"
+        ) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            }),
+          { threshold: 0.08 },
+        );
+        document.querySelectorAll("[data-reveal]").forEach((el) => {
+          el.classList.add("will-reveal");
+          observer.observe(el);
+        });
       }
     </script>
   </body>

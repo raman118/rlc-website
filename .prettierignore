@@ -1,0 +1,14 @@
+node_modules
+dist
+.astro
+.cache
+.npm-cache
+playwright-report
+test-results
+public/reference
+public/data
+public/assets
+src/data/benchmark.json
+evidence
+
+.cache-packages.html

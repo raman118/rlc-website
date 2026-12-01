@@ -1,10 +1,54 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import { Download, Play, Wrench, Code2 } from 'lucide-react';
-import { docs, source } from '../../data/project';
-const icons=[Download,Play,Wrench,Code2];
+import Layout from "../../layouts/Layout.astro";
+import { Download, Play, Wrench, Code2 } from "lucide-react";
+import { docs, source } from "../../data/project";
+const icons = [Download, Play, Wrench, Code2];
 ---
-<Layout title="Documentation — RLC" path="/docs/" description="Get started with RLC. Installation status, playback controls, subtitles, troubleshooting, and Rust developer guides.">
-  <div class="docs-hero"><div class="wrap"><span class="eyebrow">THE RLC HANDBOOK</span><h1>Find your footing.</h1><p>From your first press of play to your first pull request.<br />Everything you need to get a little closer to RLC.</p></div></div>
-  <section class="docs-index wrap" aria-label="Documentation guides"><div class="docs-grid">{docs.map((d,i)=>{const Icon=icons[i];return <a class="doc-link" href={`/docs/${d.slug}/`}><Icon size={26}/><h2>{d.title}</h2><p>{d.description}</p><span>Read guide</span></a>})}</div><div class="docs-status"><p><strong>Early development, clearly documented.</strong> Linux playback has execution evidence. Production release approval is pending, and Windows/macOS playback remains unverified. These guides distinguish current behavior from platform goals.</p></div><p class="source-note" style="margin-top:25px;font-size:12px">Based on the <a class="text-link" href={source('docs/README.md')}>verified project documentation</a> · December 1, 2026.</p></section>
+
+<Layout
+  title="Documentation — RLC"
+  path="/docs/"
+  description="Get started with RLC. Installation status, playback controls, subtitles, troubleshooting, and Rust developer guides."
+>
+  <div class="docs-hero">
+    <div class="wrap">
+      <span class="eyebrow">THE RLC HANDBOOK</span>
+      <h1>Find your footing.</h1>
+      <p>
+        From your first press of play to your first pull request.
+        <br />
+        Everything you need to get a little closer to RLC.
+      </p>
+    </div>
+  </div>
+  <section class="docs-index wrap" aria-label="Documentation guides">
+    <div class="docs-grid">
+      {docs.map((d, i) => {
+        const Icon = icons[i];
+        return (
+          <a class="doc-link" href={`/docs/${d.slug}/`}>
+            <Icon size={26} />
+            <h2>{d.title}</h2>
+            <p>{d.description}</p>
+            <span>Read guide</span>
+          </a>
+        );
+      })}
+    </div>
+    <div class="docs-status">
+      <p>
+        <strong>Early development, clearly documented.</strong> Linux playback
+        has execution evidence. Production release approval is pending, and
+        Windows/macOS playback remains unverified. These guides distinguish
+        current behavior from platform goals.
+      </p>
+    </div>
+    <p class="source-note" style="margin-top:25px;font-size:12px">
+      Based on the{" "}
+      <a class="text-link" href={source("docs/README.md")}>
+        verified project documentation
+      </a>{" "}
+      · December 1, 2026.
+    </p>
+  </section>
 </Layout>
