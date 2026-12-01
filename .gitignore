@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.npm-cache/
+.playwright/
+playwright-report/
+test-results/
+.env*
+!.env.example
+.cache/
+evidence/*.png
+
+.cache-packages.html
