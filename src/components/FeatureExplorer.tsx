@@ -26,7 +26,7 @@ const features = [
       "Audio track selection",
       "0.5× to 2× playback speed",
     ],
-    guide: { slug: "usage", label: "Playback and shortcuts" },
+    guide: { slug: "usage/#shortcuts", label: "Playback and shortcuts" },
     caption: "Linux development build · playback dock detail",
   },
   {
@@ -40,7 +40,10 @@ const features = [
       "Reduced motion and transparency",
       "High contrast setting",
     ],
-    guide: { slug: "usage", label: "Player appearance settings" },
+    guide: {
+      slug: "usage/#configuration",
+      label: "Player appearance settings",
+    },
     caption: "Linux development build · appearance comparison",
   },
   {
@@ -54,7 +57,7 @@ const features = [
       "External subtitle file picker",
       "Text rendering through libass",
     ],
-    guide: { slug: "usage", label: "Subtitle and track guide" },
+    guide: { slug: "usage/#subtitles", label: "Subtitle and track guide" },
     caption: "Linux development build · subtitle playback",
   },
   {
@@ -68,7 +71,7 @@ const features = [
       "Paths relative to the playlist",
       "Repeat through configuration",
     ],
-    guide: { slug: "usage", label: "Playlist guide" },
+    guide: { slug: "usage/#playlists", label: "Playlist guide" },
     caption: "Linux development build · playlist queue",
   },
   {
@@ -82,7 +85,10 @@ const features = [
       "Pause freezes the clock",
       "Physical output latency remains unmeasured",
     ],
-    guide: { slug: "development", label: "Media pipeline guide" },
+    guide: {
+      slug: "development/#media-pipeline",
+      label: "Media pipeline guide",
+    },
     caption: "Diagram · video frames scheduled against the audio clock",
   },
   {
@@ -96,7 +102,10 @@ const features = [
       "Software decoding fallback",
       "Decoded frames pass through system memory",
     ],
-    guide: { slug: "troubleshooting", label: "Hardware decoding guide" },
+    guide: {
+      slug: "troubleshooting/#hardware-decoding",
+      label: "Hardware decoding guide",
+    },
     caption: "Diagram · hardware decoding and frame transfer",
   },
   {
@@ -110,7 +119,10 @@ const features = [
       "Separate decode workers",
       "Bounded audio and video queues",
     ],
-    guide: { slug: "development", label: "Architecture and source build" },
+    guide: {
+      slug: "development/#architecture",
+      label: "Architecture and source build",
+    },
     caption: "Diagram · the seven RLC library crates",
   },
 ] as const;
@@ -340,7 +352,7 @@ export default function FeatureExplorer() {
                   </span>
                 </div>
               )}
-              <a className="text-link" href={`/docs/${feature.guide.slug}/`}>
+              <a className="text-link" href={`/docs/${feature.guide.slug}`}>
                 {feature.guide.label}
               </a>
             </div>

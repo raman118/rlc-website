@@ -14,7 +14,7 @@ This is a static Astro site. It needs no adapter, Worker, database, token in fro
    | Framework preset       | Astro, or None with the values below    |
    | Build command          | `npm run build`                         |
    | Build output directory | `dist`                                  |
-   | Node version           | 22 (also recorded in `.node-version`)   |
+   | Node version           | 22.23.4 (recorded in `.node-version`)   |
 
 3. Set `SITE_URL` to the final production origin, for example `https://rlc-website.pages.dev` or your custom domain. The example is a configuration default, **not a claim of a deployed site**. Set the same production origin for branch previews to keep canonical links pointed to production.
 4. Enable preview deployments for pull requests if desired. Confirm the homepage, `/docs/usage/`, `/404.html`, `/robots.txt`, and `/sitemap.xml` after the first deployment.
@@ -22,7 +22,7 @@ This is a static Astro site. It needs no adapter, Worker, database, token in fro
 
 `wrangler.toml` records the static output directory. `public/_headers` adds security policy, privacy restrictions, and long-lived caching for hashed bundles. There are no Pages Functions. The generated `404.html` supplies the static 404 page.
 
-Cloudflare’s [build configuration reference](https://developers.cloudflare.com/pages/configuration/build-configuration/) lists `npm run build` and `dist` for Astro. New Cloudflare framework guides prefer Workers, but this project deliberately emits plain static files for the requested Pages hosting.
+Cloudflare Pages accepts the static Astro output in `dist`. The build image reads `.node-version`. See the [framework presets](https://developers.cloudflare.com/pages/configuration/build-configuration/) and [Pages build image](https://developers.cloudflare.com/pages/configuration/build-image/).
 
 ## Local verification
 
@@ -62,10 +62,28 @@ Benchmarks come from the final matched Linux audit in `src/data/benchmark.json`.
 
 ## Source and visual provenance
 
-The local RLC checkout inspected on December 1, 2026 had unpublished commits and pre-existing uncommitted documentation/packaging changes. Links to those commits would not resolve publicly. `/reference/` contains the exact inspected documentation and its original license. `/reference/provenance.json` records the base revision, caveat, and SHA-256 hashes. These are a dated evidence archive, not live upstream documentation. The local RLC source was never modified.
+The read-only RLC checkout contained unpublished changes. The [December 1 archive](public/reference/provenance.json) and [December 3 references](public/reference/2026-12-03/provenance.json) record the source revisions and hashes. The [media provenance](public/assets/README.md) records the Linux app binary and window capture conditions.
 
-`public/assets/rlc-icon.svg` is the original application branding copied from the inspected checkout. The hero is a real RLC application screenshot playing `still.svg`, original vector desert artwork created for the website. It was captured in an isolated Xvfb display, then bounded to the actual 960×540 application window and encoded as WebP. The exterior window chrome is website presentation. No private lecture footage or desktop content is used. Feature illustrations are labeled as illustrations.
+## Lighthouse
+
+Build the production files and serve them locally with compression and asset cache lifetimes representative of Pages.
+
+```sh
+npm run build
+node scripts/serve-audit.mjs 4348
+```
+
+Run Chromium and Lighthouse in a separate shell. Set `CHROME_PATH` to the locally installed browser. Add `--preset=desktop` for the desktop profile and change the output path to `evidence/lighthouse-desktop.json`.
+
+```sh
+CHROME_PATH=/usr/bin/chromium npx lighthouse http://127.0.0.1:4348/ \
+  --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
+  --only-categories=performance,accessibility,best-practices,seo \
+  --output=json --output-path=evidence/lighthouse-mobile.json
+```
+
+The audit server uses Brotli quality 5 for compressible files. Pass `--uncompressed` after the port for the raw transfer comparison. The results are local synthetic measurements. Cloudflare response headers and physical devices require separate verification.
 
 ## Publishing
 
-The task authorized pushing reviewable website milestones and opening a pull request. It did not authorize merging the PR or publishing the media player’s releases. No Cloudflare deployment has been performed. Connect the repository using the settings above when ready; merging to the configured production branch will trigger Pages deployment.
+A Cloudflare Pages deployment serves the contents of `dist`. This redesign is checkpointed locally. Pushing or deploying requires explicit authorization.

@@ -18,7 +18,9 @@
 .glass {
   background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px var(--glass-highlight), var(--glass-shadow);
+  box-shadow:
+    inset 0 1px var(--glass-highlight),
+    var(--glass-shadow);
 }
 @supports (backdrop-filter: blur(1px)) {
   .glass {
@@ -32,7 +34,10 @@
   padding: 0.65rem 1.15rem;
   font-size: var(--type-control);
   font-weight: 620;
-  transition: background var(--feedback), color var(--feedback), border-color var(--feedback);
+  transition:
+    background var(--feedback),
+    color var(--feedback),
+    border-color var(--feedback);
 }
 .button:hover {
   transform: none;
@@ -209,7 +214,9 @@
   border: 1px solid var(--edge);
   border-radius: clamp(0.8rem, 1.8vw, 1.5rem);
   background: var(--surface);
-  box-shadow: inset 0 1px var(--glass-highlight), var(--media-shadow);
+  box-shadow:
+    inset 0 1px var(--glass-highlight),
+    var(--media-shadow);
 }
 .player-capture img {
   display: block;
@@ -343,12 +350,16 @@
   background: var(--raised);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-preview {
-    animation: frame-in 470ms ease-out both;
+  .hero-actions {
+    animation: frame-in 330ms ease-out both;
   }
   @keyframes frame-in {
-    from { transform: translateY(7px); }
-    to { transform: translateY(0); }
+    from {
+      transform: translateY(7px);
+    }
+    to {
+      transform: translateY(0);
+    }
   }
 }
 @media (max-width: 900px) {

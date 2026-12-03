@@ -27,14 +27,24 @@ const snapshotDate = new Intl.DateTimeFormat("en", {
 <Layout>
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="hero-status"><span aria-hidden="true"></span> Linux development preview</p>
-      <h1 id="hero-title">Local media.<br />In focus.</h1>
+      <p class="hero-status">
+        <span aria-hidden="true"></span> Linux development preview
+      </p>
+      <h1 id="hero-title">
+        Local media.
+        <br />
+        In focus.
+      </h1>
       <p class="hero-lead">
-        RLC is an open-source desktop player for your own video and audio. Built in Rust.
+        RLC plays your local video and audio. Open source and built in Rust.
       </p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#downloads">Release status <ArrowDown size={17} aria-hidden="true" /></a>
-        <a class="button button-secondary" href={repo}><Code2 size={17} aria-hidden="true" /> GitHub</a>
+        <a class="button button-primary" href="#downloads">
+          Release status <ArrowDown size={17} aria-hidden="true" />
+        </a>
+        <a class="button button-secondary" href={repo}>
+          <Code2 size={17} aria-hidden="true" /> GitHub
+        </a>
       </div>
     </div>
     <div class="hero-preview">
@@ -43,30 +53,64 @@ const snapshotDate = new Intl.DateTimeFormat("en", {
   </section>
 
   <nav class="hero-index wrap" aria-label="Product highlights">
-    <a href="#features"><Play size={19} aria-hidden="true" />Video &amp; audio</a>
-    <a href="/docs/usage/#subtitles"><Captions size={20} aria-hidden="true" />Subtitle tracks</a>
-    <a href="#performance"><Activity size={20} aria-hidden="true" />Playback benchmarks</a>
-    <a href="/docs/development/"><Code2 size={20} aria-hidden="true" />Built in Rust</a>
+    <a href="#features">
+      <Play size={19} aria-hidden="true" />
+      Video &amp; audio
+    </a>
+    <a href="/docs/usage/#subtitles">
+      <Captions size={20} aria-hidden="true" />
+      Subtitle tracks
+    </a>
+    <a href="#performance">
+      <Activity size={20} aria-hidden="true" />
+      Playback benchmarks
+    </a>
+    <a href="/docs/development/">
+      <Code2 size={20} aria-hidden="true" />
+      Built in Rust
+    </a>
   </nav>
 
   <section id="features" class="section wrap" aria-labelledby="features-title">
     <div class="section-heading section-heading-split">
       <h2 id="features-title">Playback, up close.</h2>
-      <p>See what happens around the picture, from the first file you open to the Rust pipeline beneath it.</p>
+      <p>
+        See what happens around the picture, from the first file you open to the
+        Rust pipeline beneath it.
+      </p>
     </div>
     <FeatureExplorer client:load />
   </section>
 
-  <section id="performance" class="section lab-section" aria-labelledby="performance-title">
+  <section
+    id="performance"
+    class="section lab-section"
+    aria-labelledby="performance-title"
+  >
     <div class="wrap lab-layout">
       <div class="section-heading performance-intro">
         <h2 id="performance-title">Playback benchmarks</h2>
-        <p>A reproducible Linux comparison of RLC, mpv, and VLC using the same short clip and software decoding.</p>
+        <p>
+          A reproducible Linux comparison of RLC, mpv, and VLC using the same
+          short clip and software decoding.
+        </p>
         <dl class="benchmark-spec">
-          <div><dt>Workload</dt><dd>1080p30 · H.264 / AAC</dd></div>
-          <div><dt>Machine</dt><dd>Core i7-13620H · 23 GiB RAM</dd></div>
-          <div><dt>Renderer</dt><dd>Intel Mesa OpenGL · XWayland</dd></div>
-          <div><dt>Sample</dt><dd>3 complete passes · Dec 1, 2026</dd></div>
+          <div>
+            <dt>Workload</dt>
+            <dd>1080p30 · H.264 / AAC</dd>
+          </div>
+          <div>
+            <dt>Machine</dt>
+            <dd>Core i7-13620H · 23 GiB RAM</dd>
+          </div>
+          <div>
+            <dt>Renderer</dt>
+            <dd>Intel Mesa OpenGL · XWayland</dd>
+          </div>
+          <div>
+            <dt>Sample</dt>
+            <dd>3 complete passes · Dec 1, 2026</dd>
+          </div>
         </dl>
       </div>
       <div class="performance-chart">
@@ -75,14 +119,23 @@ const snapshotDate = new Intl.DateTimeFormat("en", {
           <details class="methodology">
             <summary>Methodology and limitations</summary>
             <p>
-              Each player ran the same 15.088-second clip in a requested 960×540 window. Player order was fixed. CPU and memory include startup and shutdown. Failed comparison passes were excluded together and remain in the raw data.
+              Each player ran the same 15.088-second clip in a requested 960×540
+              window. Player order was fixed. CPU and memory include startup and
+              shutdown. Failed comparison passes were excluded together and
+              remain in the raw data.
             </p>
             <p>
-              One clip and one machine. Renderer and audio internals differ. Cache, desktop activity, thermals and presentation timing were uncontrolled. The test did not measure acoustic latency or energy.
+              One clip and one machine. Renderer and audio internals differ.
+              Cache, desktop activity, thermals and presentation timing were
+              uncontrolled. The test did not measure acoustic latency or energy.
             </p>
-            <a class="text-link" href={source("docs/PRODUCTION_READINESS.md")}>Full benchmark methodology</a>
+            <a class="text-link" href={source("docs/PRODUCTION_READINESS.md")}>
+              Full benchmark methodology
+            </a>
           </details>
-          <a class="text-link raw-link" href="/data/benchmark.json" download><Database size={15} aria-hidden="true" /> Raw measurements (JSON)</a>
+          <a class="text-link raw-link" href="/data/benchmark.json" download>
+            <Database size={15} aria-hidden="true" /> Raw measurements (JSON)
+          </a>
         </div>
       </div>
     </div>
@@ -92,8 +145,13 @@ const snapshotDate = new Intl.DateTimeFormat("en", {
     <div class="download-layout">
       <div class="section-heading download-intro">
         <h2 id="download-title">Get RLC</h2>
-        <p>Check package availability and platform requirements. Linux is the first platform with local playback evidence.</p>
-        <a class="text-link" href="/docs/installation/">Read the installation guide</a>
+        <p>
+          Check package availability and platform requirements. Linux is the
+          first platform with local playback evidence.
+        </p>
+        <a class="text-link" href="/docs/installation/">
+          Read the installation guide
+        </a>
       </div>
       <Downloads client:load />
     </div>
@@ -103,31 +161,64 @@ const snapshotDate = new Intl.DateTimeFormat("en", {
     <section id="documentation" aria-labelledby="docs-title">
       <div class="section-heading">
         <h2 id="docs-title">Documentation</h2>
-        <p>Set up the player, get to know the controls, or work on the Rust codebase.</p>
+        <p>
+          Set up the player, get to know the controls, or work on the Rust
+          codebase.
+        </p>
       </div>
       <ul class="resource-list">
-        <li><a href="/docs/installation/">Installation</a></li>
-        <li><a href="/docs/usage/">User guide and shortcuts</a></li>
-        <li><a href="/docs/development/">Architecture and development</a></li>
+        <li>
+          <a href="/docs/installation/">Installation</a>
+        </li>
+        <li>
+          <a href="/docs/usage/">User guide and shortcuts</a>
+        </li>
+        <li>
+          <a href="/docs/development/">Architecture and development</a>
+        </li>
       </ul>
-      <a class="button button-secondary" href="/docs/"><BookOpen size={17} aria-hidden="true" /> Browse documentation</a>
+      <a class="button button-secondary" href="/docs/">
+        <BookOpen size={17} aria-hidden="true" /> Browse documentation
+      </a>
     </section>
     <section id="open-source" aria-labelledby="open-title">
       <div class="section-heading">
         <h2 id="open-title">Built in the open</h2>
-        <p>RLC is an independent, LGPL-licensed project maintained by <a class="text-link" href="https://github.com/raman118">@raman118</a>.</p>
+        <p>
+          RLC is an independent, LGPL-licensed project maintained by{" "}
+          <a class="text-link" href="https://github.com/raman118">
+            @raman118
+          </a>
+          .
+        </p>
       </div>
       <ul class="resource-list">
-        <li><a href={repo}>Source code on GitHub</a></li>
-        <li><a href={source("CONTRIBUTING.md")}>Contribution guidelines</a></li>
-        <li><a href={`${repo}/issues`}>Ideas and issues</a></li>
+        <li>
+          <a href={repo}>Source code on GitHub</a>
+        </li>
+        <li>
+          <a href="/docs/development/#contributing">Contribution guidelines</a>
+        </li>
+        <li>
+          <a href={`${repo}/issues`}>Ideas and issues</a>
+        </li>
       </ul>
       <div class="github-stats" aria-label="GitHub repository snapshot">
-        <a href={`${repo}/stargazers`}><Star size={16} aria-hidden="true" /> {github.stars} stars</a>
-        <a href={`${repo}/forks`}><GitFork size={16} aria-hidden="true" /> {github.forks} forks</a>
-        <a href={`${repo}/graphs/contributors`}><Users size={16} aria-hidden="true" /> {github.contributors.length} {github.contributors.length === 1 ? "contributor" : "contributors"}</a>
+        <a href={`${repo}/stargazers`}>
+          <Star size={16} aria-hidden="true" /> {github.stars} stars
+        </a>
+        <a href={`${repo}/forks`}>
+          <GitFork size={16} aria-hidden="true" /> {github.forks} forks
+        </a>
+        <a href={`${repo}/graphs/contributors`}>
+          <Users size={16} aria-hidden="true" /> {github.contributors.length}{" "}
+          {github.contributors.length === 1 ? "contributor" : "contributors"}
+        </a>
       </div>
-      <p class="stats-date">GitHub snapshot · <time datetime={github.checkedAt}>{snapshotDate}</time></p>
+      <p class="stats-date">
+        GitHub snapshot ·{" "}
+        <time datetime={github.checkedAt}>{snapshotDate}</time>
+      </p>
     </section>
   </div>
 </Layout>

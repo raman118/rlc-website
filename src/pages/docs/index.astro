@@ -1,54 +1,109 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { Download, Play, Wrench, Code2 } from "lucide-react";
-import { docs, source } from "../../data/project";
-const icons = [Download, Play, Wrench, Code2];
+import { Search, X } from "lucide-react";
+import { docs } from "../../data/project";
 ---
 
 <Layout
   title="Documentation — RLC"
   path="/docs/"
-  description="Get started with RLC. Installation status, playback controls, subtitles, troubleshooting, and Rust developer guides."
+  description="Install RLC, find keyboard shortcuts, configure playback, or explore how the Rust media player is built."
 >
-  <div class="docs-hero">
-    <div class="wrap">
-      <span class="eyebrow">THE RLC HANDBOOK</span>
-      <h1>Find your footing.</h1>
-      <p>
-        From your first press of play to your first pull request.
-        <br />
-        Everything you need to get a little closer to RLC.
-      </p>
+  <div class="docs-hero wrap">
+    <h1>Documentation</h1>
+    <p>Set up RLC, find playback controls, and explore the Rust source.</p>
+    <div class="docs-search" hidden>
+      <label for="doc-search">Find a guide or topic</label>
+      <div class="docs-search-field">
+        <Search size={20} aria-hidden="true" />
+        <input
+          id="doc-search"
+          type="search"
+          placeholder="Try subtitles or shortcuts"
+          autocomplete="off"
+          aria-controls="doc-results"
+        />
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Clear documentation search"
+          hidden
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
     </div>
   </div>
   <section class="docs-index wrap" aria-label="Documentation guides">
-    <div class="docs-grid">
-      {docs.map((d, i) => {
-        const Icon = icons[i];
-        return (
-          <a class="doc-link" href={`/docs/${d.slug}/`}>
-            <Icon size={26} />
-            <h2>{d.title}</h2>
-            <p>{d.description}</p>
-            <span>Read guide</span>
-          </a>
-        );
-      })}
+    <p class="docs-result-status" role="status" hidden></p>
+    <div class="docs-directory" id="doc-results">
+      {docs.map((guide) => (
+        <section class="docs-directory-group" data-guide>
+          <div>
+            <h2>
+              <a href={`/docs/${guide.slug}/`}>{guide.title}</a>
+            </h2>
+            <p>{guide.description}</p>
+          </div>
+          <ul>
+            {guide.topics.map((topic) => (
+              <li
+                data-topic={`${topic.title} ${topic.keywords} ${guide.title}`}
+              >
+                <a href={`/docs/${guide.slug}/#${topic.id}`}>{topic.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
-    <div class="docs-status">
-      <p>
-        <strong>Early development, clearly documented.</strong> Linux playback
-        has execution evidence. Production release approval is pending, and
-        Windows/macOS playback remains unverified. These guides distinguish
-        current behavior from platform goals.
-      </p>
-    </div>
-    <p class="source-note" style="margin-top:25px;font-size:12px">
-      Based on the{" "}
-      <a class="text-link" href={source("docs/README.md")}>
-        verified project documentation
-      </a>{" "}
-      · December 1, 2026.
-    </p>
   </section>
 </Layout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>("#doc-search");
+  const clear = document.querySelector<HTMLButtonElement>(
+    ".docs-search button",
+  );
+  const field = document.querySelector<HTMLElement>(".docs-search");
+  const status = document.querySelector<HTMLElement>(".docs-result-status");
+  const guides = [...document.querySelectorAll<HTMLElement>("[data-guide]")];
+  if (search && clear && field && status) {
+    const update = () => {
+      const words = search.value
+        .trim()
+        .toLocaleLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
+      let count = 0;
+      for (const guide of guides) {
+        let visible = 0;
+        for (const topic of guide.querySelectorAll<HTMLElement>(
+          "[data-topic]",
+        )) {
+          const match = words.every((word) =>
+            topic.dataset.topic?.toLocaleLowerCase().includes(word),
+          );
+          topic.hidden = !match;
+          if (match) visible++;
+        }
+        guide.hidden = visible === 0;
+        count += visible;
+      }
+      clear.hidden = search.value.length === 0;
+      status.hidden = words.length === 0;
+      status.textContent = count
+        ? `${count} matching ${count === 1 ? "topic" : "topics"}`
+        : "No topics match. Try a shorter search.";
+    };
+    field.hidden = false;
+    search.addEventListener("input", update);
+    clear.addEventListener("click", () => {
+      search.value = "";
+      update();
+      search.focus();
+    });
+    update();
+    if (location.hash === "#doc-search") search.focus();
+  }
+</script>

@@ -4,12 +4,13 @@ import "../styles/tokens.css";
 import "../styles/global.css";
 import "../styles/docs.css";
 import "../styles/shell.css";
+import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { Code2, Menu, Layers2 } from "lucide-react";
-import { source } from "../data/project";
 const {
   title = "RLC — Local media. In focus.",
   description = "Meet RLC, an open-source media player written in Rust. Explore verified Linux playback, subtitles, transparent benchmarks, and the architecture behind it.",
   path = "/",
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(path, Astro.site);
 ---
@@ -20,17 +21,39 @@ const canonical = new URL(path, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141620" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2ed" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#141620"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#f5f2ed"
+    />
     <link rel="icon" type="image/svg+xml" href="/assets/rlc-icon.svg" />
     <link rel="canonical" href={canonical} />
+    <link
+      rel="preload"
+      href={interFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta
       property="og:image"
-      content={new URL("/assets/social.png", Astro.site)}
+      content={new URL("/assets/social.jpg", Astro.site)}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="RLC for Linux playing original desert artwork, with its floating media dock visible."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
@@ -56,9 +79,7 @@ const canonical = new URL(path, Astro.site);
       <div class="nav-shell glass">
         <a href="/" class="brand" aria-label="RLC home">
           <img src="/assets/rlc-icon.svg" alt="" width="34" height="34" />
-          <span>
-            RLC
-          </span>
+          <span>RLC</span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
           <a href="/#features">Features</a>
@@ -100,7 +121,16 @@ const canonical = new URL(path, Astro.site);
         <a href="/docs/">Documentation</a>
         <a href="https://github.com/raman118/rlc">GitHub</a>
       </nav>
-      <noscript><nav class="mobile-nav glass mobile-fallback" aria-label="Mobile navigation"><a href="/#features">Features</a><a href="/#downloads">Downloads</a><a href="/docs/">Documentation</a></nav></noscript>
+      <noscript>
+        <nav
+          class="mobile-nav glass mobile-fallback"
+          aria-label="Mobile navigation"
+        >
+          <a href="/#features">Features</a>
+          <a href="/#downloads">Downloads</a>
+          <a href="/docs/">Documentation</a>
+        </nav>
+      </noscript>
     </header>
     <main id="main">
       <slot />
@@ -112,11 +142,7 @@ const canonical = new URL(path, Astro.site);
             <img src="/assets/rlc-icon.svg" alt="" width="32" height="32" />
             <span>RLC</span>
           </a>
-          <p>
-            Made for media.
-            <br />
-            Built in the open.
-          </p>
+          <p>Open-source media player</p>
         </div>
         <div class="footer-links">
           <div>
@@ -128,14 +154,14 @@ const canonical = new URL(path, Astro.site);
           <div>
             <span>Resources</span>
             <a href="/docs/">Documentation</a>
-            <a href={source("ROADMAP.md")}>Roadmap</a>
-            <a href={source("CHANGELOG.md")}>Changelog</a>
+            <a href="/docs/project/#roadmap">Roadmap</a>
+            <a href="/docs/project/#changelog">Changelog</a>
           </div>
           <div>
             <span>Community</span>
             <a href="https://github.com/raman118/rlc">Source code</a>
             <a href="https://github.com/raman118/rlc/issues">GitHub Issues</a>
-            <a href={source("CONTRIBUTING.md")}>Contribute</a>
+            <a href="/docs/development/#contributing">Contribute</a>
           </div>
         </div>
       </div>
@@ -144,10 +170,15 @@ const canonical = new URL(path, Astro.site);
           An independent, open-source project by{" "}
           <a href="https://github.com/raman118">@raman118</a>.
         </span>
-        <a href="https://github.com/raman118/rlc/blob/main/LICENSE">
-          LGPL-2.1-or-later
-        </a>
-        <button class="surface-toggle" type="button" aria-pressed="false" hidden><Layers2 size={16} aria-hidden="true" /> Solid surfaces</button>
+        <a href="/reference/LICENSE">LGPL-2.1-or-later</a>
+        <button
+          class="surface-toggle"
+          type="button"
+          aria-pressed="false"
+          hidden
+        >
+          <Layers2 size={16} aria-hidden="true" /> Solid surfaces
+        </button>
       </div>
     </footer>
     <script>
@@ -183,19 +214,43 @@ const canonical = new URL(path, Astro.site);
           toggle.focus();
         }
       });
+      const mobile = matchMedia("(max-width: 760px)");
+      mobile.addEventListener("change", () => {
+        if (
+          !mobile.matches &&
+          toggle?.getAttribute("aria-expanded") === "true"
+        ) {
+          const restore =
+            document.activeElement === toggle ||
+            menu?.contains(document.activeElement);
+          closeMenu();
+          if (restore)
+            document
+              .querySelector<HTMLAnchorElement>(".desktop-nav a")
+              ?.focus();
+        }
+      });
       if (toggle) toggle.hidden = false;
-      const surface = document.querySelector<HTMLButtonElement>(".surface-toggle");
+      const surface =
+        document.querySelector<HTMLButtonElement>(".surface-toggle");
       if (surface) {
         const apply = (solid: boolean) => {
-          document.documentElement.toggleAttribute("data-solid-surfaces", solid);
+          document.documentElement.toggleAttribute(
+            "data-solid-surfaces",
+            solid,
+          );
           surface.setAttribute("aria-pressed", String(solid));
         };
-        try { apply(localStorage.getItem("rlc-solid-surfaces") === "true"); } catch {}
+        try {
+          apply(localStorage.getItem("rlc-solid-surfaces") === "true");
+        } catch {}
         surface.hidden = false;
         surface.addEventListener("click", () => {
           const solid = surface.getAttribute("aria-pressed") !== "true";
           apply(solid);
-          try { localStorage.setItem("rlc-solid-surfaces", String(solid)); } catch {}
+          try {
+            localStorage.setItem("rlc-solid-surfaces", String(solid));
+          } catch {}
         });
       }
     </script>

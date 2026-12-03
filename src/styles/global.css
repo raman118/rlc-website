@@ -151,7 +151,9 @@ p {
   color: var(--muted);
   font-size: var(--type-control);
   font-weight: 580;
-  transition: background var(--feedback), color var(--feedback);
+  transition:
+    background var(--feedback),
+    color var(--feedback);
 }
 .feature-tabs button {
   flex: 1 0 auto;

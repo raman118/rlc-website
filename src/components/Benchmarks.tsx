@@ -54,7 +54,9 @@ export default function Benchmarks() {
             <div className="bar-track" aria-hidden="true">
               <div
                 className="bar"
-                style={{ width: `${(p.value / (metric === "memory" ? 340 : 40)) * 100}%` }}
+                style={{
+                  width: `${(p.value / (metric === "memory" ? 340 : 40)) * 100}%`,
+                }}
               />
             </div>
             <span className="chart-value">
@@ -69,7 +71,8 @@ export default function Benchmarks() {
         <span>{metric === "memory" ? "340 MiB" : "40% · 100% = one core"}</span>
       </div>
       <p className="chart-note">
-        RLC used less peak memory and more CPU in these runs. Results apply to this clip and setup.
+        RLC used less peak memory and more CPU in these runs. Results apply to
+        this clip and setup.
       </p>
     </div>
   );
