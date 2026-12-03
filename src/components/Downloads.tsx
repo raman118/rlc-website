@@ -37,7 +37,7 @@ const platformInfo = {
   },
   Windows: {
     icon: Monitor,
-    detail: "x64 · Native playback unverified",
+    detail: "Launching soon · Windows x64",
     formats: "Portable ZIP, EXE, MSI",
     requirements:
       "Current build target is Windows Server 2022 x64. Desktop Windows requirements await device testing.",
@@ -46,7 +46,7 @@ const platformInfo = {
   },
   macOS: {
     icon: Apple,
-    detail: "Apple Silicon & Intel · Native playback unverified",
+    detail: "Launching soon · Apple Silicon and Intel",
     formats: "DMG, app bundle",
     requirements:
       "The configured deployment target is macOS 15 or later. Native playback, signing and notarization await verification.",

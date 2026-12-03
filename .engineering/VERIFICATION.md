@@ -50,3 +50,7 @@ All four runs passed the console-error audit. Mobile homepage CLS was 0.00085 an
 - Captured and inspected all four requested viewport sizes. The visual pass corrected the hero description's line break and kept all feature tabs on one line at 768px. The link review replaced a GitHub stargazer link that returned 404 with the recorded star count.
 - Recaptured six native application views from the available local preview executable without modifying the application checkout. Both benchmark JSON files and the product reference snapshots match the starting revision. The live GitHub endpoint returned an empty releases list.
 - Final browser evidence and Lighthouse reports are in [evidence/editorial](../evidence/editorial/README.md).
+
+## Platform availability and homepage
+
+The production build generated nine pages. Playwright passed 45 tests across desktop, tablet and mobile, with six skipped. The suite covered documentation links, platform switching, keyboard navigation, contrast and reduced motion. Full-page Chromium captures at 1920×1080, 1440×900, 768×1024 and 390×844 showed the platform announcement above the player preview. Measured document width matched each viewport. Captures are local to the application checkout under target/website-*.png.

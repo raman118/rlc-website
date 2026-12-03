@@ -93,11 +93,9 @@
 .hero-copy {
   text-align: center;
 }
-.hero-name {
-  margin-bottom: var(--space-1);
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 600;
+.platform-outlook {
+  margin: var(--space-2) 0 0;
+  font-size: 1rem;
 }
 .hero h1 {
   margin: 0;
