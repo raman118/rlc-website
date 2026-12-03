@@ -179,6 +179,7 @@
   background: currentColor;
 }
 .hero-copy .hero-lead {
+  text-wrap: pretty;
   max-width: 32ch;
   margin: 0;
   color: var(--muted);
@@ -237,6 +238,7 @@
 }
 .player-tools {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 0.125rem;
   padding: 0.125rem;
@@ -394,6 +396,10 @@
 @media (max-width: 480px) {
   .hero {
     padding-top: var(--space-8);
+  }
+  .player-showcase .player-caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .hero h1 {
     margin-bottom: var(--space-4);

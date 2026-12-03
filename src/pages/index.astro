@@ -5,23 +5,23 @@ import FeatureExplorer from "../components/FeatureExplorer";
 import Benchmarks from "../components/Benchmarks";
 import Downloads from "../components/Downloads";
 import {
-  Download,
-  Github,
-  Code2,
-  Captions,
-  AudioLines,
-  Play,
+  Activity,
+  ArrowDown,
   BookOpen,
-  Terminal,
-  Wrench,
-  Star,
+  Captions,
+  Code2,
+  Database,
   GitFork,
+  Play,
+  Star,
   Users,
-  ShieldCheck,
 } from "lucide-react";
 import github from "../data/github.json";
-import { source, repo, docs } from "../data/project";
-const docIcons = [Download, Play, Wrench, Code2];
+import { source, repo } from "../data/project";
+const snapshotDate = new Intl.DateTimeFormat("en", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(github.checkedAt));
 ---
 
 <Layout>
@@ -30,11 +30,11 @@ const docIcons = [Download, Play, Wrench, Code2];
       <p class="hero-status"><span aria-hidden="true"></span> Linux development preview</p>
       <h1 id="hero-title">Local media.<br />In focus.</h1>
       <p class="hero-lead">
-        RLC is an open-source desktop player for the video and audio you keep. Built in Rust.
+        RLC is an open-source desktop player for your own video and audio. Built in Rust.
       </p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#downloads">Release status <Download size={17} aria-hidden="true" /></a>
-        <a class="button button-secondary" href={repo}><Github size={17} aria-hidden="true" /> GitHub</a>
+        <a class="button button-primary" href="#downloads">Release status <ArrowDown size={17} aria-hidden="true" /></a>
+        <a class="button button-secondary" href={repo}><Code2 size={17} aria-hidden="true" /> GitHub</a>
       </div>
     </div>
     <div class="hero-preview">
@@ -42,318 +42,92 @@ const docIcons = [Download, Play, Wrench, Code2];
     </div>
   </section>
 
-  <div class="hero-index wrap" aria-label="Product highlights">
+  <nav class="hero-index wrap" aria-label="Product highlights">
     <a href="#features"><Play size={19} aria-hidden="true" />Video &amp; audio</a>
-    <a href="#features"><Captions size={20} aria-hidden="true" />Subtitle tracks</a>
-    <a href="#performance"><AudioLines size={20} aria-hidden="true" />Playback benchmarks</a>
+    <a href="/docs/usage/#subtitles"><Captions size={20} aria-hidden="true" />Subtitle tracks</a>
+    <a href="#performance"><Activity size={20} aria-hidden="true" />Playback benchmarks</a>
     <a href="/docs/development/"><Code2 size={20} aria-hidden="true" />Built in Rust</a>
+  </nav>
+
+  <section id="features" class="section wrap" aria-labelledby="features-title">
+    <div class="section-heading section-heading-split">
+      <h2 id="features-title">Playback, up close.</h2>
+      <p>See what happens around the picture, from the first file you open to the Rust pipeline beneath it.</p>
+    </div>
+    <FeatureExplorer client:load />
+  </section>
+
+  <section id="performance" class="section lab-section" aria-labelledby="performance-title">
+    <div class="wrap lab-layout">
+      <div class="section-heading performance-intro">
+        <h2 id="performance-title">Playback benchmarks</h2>
+        <p>A reproducible Linux comparison of RLC, mpv, and VLC using the same short clip and software decoding.</p>
+        <dl class="benchmark-spec">
+          <div><dt>Workload</dt><dd>1080p30 · H.264 / AAC</dd></div>
+          <div><dt>Machine</dt><dd>Core i7-13620H · 23 GiB RAM</dd></div>
+          <div><dt>Renderer</dt><dd>Intel Mesa OpenGL · XWayland</dd></div>
+          <div><dt>Sample</dt><dd>3 complete passes · Dec 1, 2026</dd></div>
+        </dl>
+      </div>
+      <div class="performance-chart">
+        <Benchmarks client:load />
+        <div class="benchmark-evidence">
+          <details class="methodology">
+            <summary>Methodology and limitations</summary>
+            <p>
+              Each player ran the same 15.088-second clip in a requested 960×540 window. Player order was fixed. CPU and memory include startup and shutdown. Failed comparison passes were excluded together and remain in the raw data.
+            </p>
+            <p>
+              One clip and one machine. Renderer and audio internals differ. Cache, desktop activity, thermals and presentation timing were uncontrolled. The test did not measure acoustic latency or energy.
+            </p>
+            <a class="text-link" href={source("docs/PRODUCTION_READINESS.md")}>Full benchmark methodology</a>
+          </details>
+          <a class="text-link raw-link" href="/data/benchmark.json" download><Database size={15} aria-hidden="true" /> Raw measurements (JSON)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads" class="section wrap" aria-labelledby="download-title">
+    <div class="download-layout">
+      <div class="section-heading download-intro">
+        <h2 id="download-title">Get RLC</h2>
+        <p>Check package availability and platform requirements. Linux is the first platform with local playback evidence.</p>
+        <a class="text-link" href="/docs/installation/">Read the installation guide</a>
+      </div>
+      <Downloads client:load />
+    </div>
+  </section>
+
+  <div class="resources-section wrap">
+    <section id="documentation" aria-labelledby="docs-title">
+      <div class="section-heading">
+        <h2 id="docs-title">Documentation</h2>
+        <p>Set up the player, get to know the controls, or work on the Rust codebase.</p>
+      </div>
+      <ul class="resource-list">
+        <li><a href="/docs/installation/">Installation</a></li>
+        <li><a href="/docs/usage/">User guide and shortcuts</a></li>
+        <li><a href="/docs/development/">Architecture and development</a></li>
+      </ul>
+      <a class="button button-secondary" href="/docs/"><BookOpen size={17} aria-hidden="true" /> Browse documentation</a>
+    </section>
+    <section id="open-source" aria-labelledby="open-title">
+      <div class="section-heading">
+        <h2 id="open-title">Built in the open</h2>
+        <p>RLC is an independent, LGPL-licensed project maintained by <a class="text-link" href="https://github.com/raman118">@raman118</a>.</p>
+      </div>
+      <ul class="resource-list">
+        <li><a href={repo}>Source code on GitHub</a></li>
+        <li><a href={source("CONTRIBUTING.md")}>Contribution guidelines</a></li>
+        <li><a href={`${repo}/issues`}>Ideas and issues</a></li>
+      </ul>
+      <div class="github-stats" aria-label="GitHub repository snapshot">
+        <a href={`${repo}/stargazers`}><Star size={16} aria-hidden="true" /> {github.stars} stars</a>
+        <a href={`${repo}/forks`}><GitFork size={16} aria-hidden="true" /> {github.forks} forks</a>
+        <a href={`${repo}/graphs/contributors`}><Users size={16} aria-hidden="true" /> {github.contributors.length} {github.contributors.length === 1 ? "contributor" : "contributors"}</a>
+      </div>
+      <p class="stats-date">GitHub snapshot · <time datetime={github.checkedAt}>{snapshotDate}</time></p>
+    </section>
   </div>
-
-  <section
-    id="features"
-    class="section wrap features-section"
-    aria-labelledby="features-title"
-  >
-    <div class="section-heading" data-reveal>
-      <span class="eyebrow">LESS BETWEEN YOU AND PLAY</span>
-      <h2 id="features-title">
-        Let the media
-        <br />
-        <span>take the lead.</span>
-      </h2>
-      <p>
-        Familiar essentials. Thoughtful foundations.
-        <br />A player growing one well-considered feature at a time.
-      </p>
-    </div>
-    <div data-reveal>
-      <FeatureExplorer client:visible />
-    </div>
-    <div class="feature-footnotes">
-      <span>
-        <Terminal size={17} />
-        Keyboard-friendly controls
-      </span>
-      <span>
-        <AudioLines size={17} />
-        Audio track switching
-      </span>
-      <span>
-        <Play size={16} />
-        Fullscreen & playlists
-      </span>
-    </div>
-  </section>
-
-  <section class="architecture-section" aria-labelledby="architecture-title">
-    <div class="wrap architecture-layout">
-      <div class="architecture-copy" data-reveal>
-        <span class="eyebrow">A DIFFERENT KIND OF FOUNDATION</span>
-        <h2 id="architecture-title">
-          A clear picture.
-          <br />
-          <span>Down to the code.</span>
-        </h2>
-        <p>
-          Original Rust architecture. Proven media building blocks. RLC brings
-          FFmpeg, wgpu, cpal, and libass together behind focused interfaces and
-          bounded queues.
-        </p>
-        <a class="text-link" href="/docs/development/">
-          Meet the architecture
-        </a>
-        <span class="architecture-note">
-          An independent project inspired by VLC’s architecture.
-          <br />
-          Original implementation, licensed LGPL-2.1-or-later.
-        </span>
-      </div>
-      <div class="code-window" data-reveal>
-        <div class="code-window-bar">
-          <span class="window-dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>inside the pipeline</span>
-          <Code2 size={15} />
-        </div>
-        <div class="code-body">
-          <span class="code-comment">// A place for everything.</span>
-          <p>
-            <span class="code-purple">use</span> rlc_core::
-            <span class="code-gold">MediaClock</span>;
-          </p>
-          <div class="code-pipeline">
-            <span>
-              <small>INPUT</small>Local media
-            </span>
-            <i></i>
-            <span>
-              <small>DEMUX</small>FFmpeg
-            </span>
-            <i></i>
-            <div>
-              <span>
-                <small>AUDIO</small>cpal
-              </span>
-              <span>
-                <small>VIDEO</small>wgpu
-              </span>
-            </div>
-          </div>
-          <span class="code-comment">
-            // Explicit ownership. Bounded queues.
-          </span>
-          <div class="code-bottom">
-            <span>7 library crates</span>
-            <span>1 shared core</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section
-    id="performance"
-    class="section wrap performance-section"
-    aria-labelledby="performance-title"
-  >
-    <div class="performance-intro" data-reveal>
-      <span class="eyebrow">MEASURED. NOT JUST PROMISED.</span>
-      <h2 id="performance-title">
-        The numbers.
-        <br />
-        <span>In the open.</span>
-      </h2>
-      <p>
-        Real measurements, with the context attached. An early Linux baseline
-        helps us see what works—and where to improve.
-      </p>
-      <div class="benchmark-spec">
-        <span>1080p · H.264 / AAC</span>
-        <span>Intel Mesa OpenGL · Software decode</span>
-        <span>3 complete passes · December 1, 2026</span>
-      </div>
-      <a
-        class="text-link"
-        href={source(
-          "docs/PRODUCTION_READINESS.md#final-matched-playback-benchmark",
-        )}
-      >
-        Read the full methodology
-      </a>
-    </div>
-    <div class="performance-chart" data-reveal>
-      <Benchmarks client:visible />
-      <details class="methodology">
-        <summary>Test setup & limitations</summary>
-        <p>
-          Core i7-13620H, 23 GiB RAM, Intel integrated GPU; Linux / XWayland.
-          The same 15.088-second, 1920×1080p30 clip, requested 960×540 windows,
-          fixed player order. CPU and memory include startup and shutdown.
-          Failed comparison passes are excluded together and retained in the raw
-          data.
-        </p>
-        <p>
-          One clip, one machine. Renderer and audio internals differ; cache,
-          desktop activity, thermals, and presentation timing are uncontrolled.
-          No acoustic latency, energy, or broad performance ranking is claimed.
-        </p>
-        <a href="/data/benchmark.json">Download the raw measurements (JSON)</a>
-      </details>
-    </div>
-  </section>
-
-  <section
-    id="downloads"
-    class="section download-section"
-    aria-labelledby="download-title"
-  >
-    <div class="wrap">
-      <div class="section-heading centered" data-reveal>
-        <span class="eyebrow">YOUR NEXT PRESS OF PLAY</span>
-        <h2 id="download-title">
-          Make room for <span>RLC.</span>
-        </h2>
-        <p>
-          Linux first. More platforms on the horizon.
-          <br />
-          Follow the project as we build toward a verified release.
-        </p>
-      </div>
-      <div class="download-shell" data-reveal>
-        <Downloads client:load />
-        <aside class="preview-install-commands" aria-label="Preview installation commands">
-          <h3>Preview install commands</h3>
-          <p>For a future approved 0.1.0 release. These assets are not published yet; release status remains NO-GO. macOS installation is deferred.</p>
-          <p>Linux network install · preview</p>
-          <pre><code>curl -fsSL https://github.com/raman118/rlc/releases/download/v0.1.0/rlc-install.sh | sh -s -- --version 0.1.0</code></pre>
-          <p>Windows PowerShell install · preview</p>
-          <pre><code>{"& ([scriptblock]::Create((Invoke-WebRequest 'https://github.com/raman118/rlc/releases/download/v0.1.0/rlc-install.ps1').Content)) -Version 0.1.0"}</code></pre>
-          <p>Linux offline install · preview, after downloading the archive and SHA256SUMS</p>
-          <pre><code>sh rlc-install.sh --archive rlc-0.1.0-linux-x86_64.tar.gz --checksums SHA256SUMS</code></pre>
-        </aside>
-      </div>
-      <div class="download-fineprint">
-        <ShieldCheck size={16} />
-        <p>
-          Open source, always. No account required.
-          <br />
-          Windows and macOS playback remain unverified. Production release
-          approval is pending.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section
-    id="open-source"
-    class="section wrap open-source-section"
-    aria-labelledby="open-title"
-  >
-    <div class="open-source-art" aria-hidden="true">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="orbit orbit-three"></div>
-      <img
-        src="/assets/rlc-icon.svg"
-        width="138"
-        height="138"
-        loading="lazy"
-        alt=""
-      />
-      <span class="orbit-label orbit-rust">Rust</span>
-      <span class="orbit-label orbit-open">Open source</span>
-      <span class="orbit-label orbit-lgpl">LGPL-2.1+</span>
-    </div>
-    <div class="open-source-copy" data-reveal>
-      <span class="eyebrow">THE BEST PART? IT’S OURS TO BUILD.</span>
-      <h2 id="open-title">
-        Open code.
-        <br />
-        <span>Open possibilities.</span>
-      </h2>
-      <p>
-        A player you can inspect, improve, and make your own. From the first
-        issue to the next feature, there’s room to leave your mark.
-      </p>
-      <div class="github-stats">
-        <a href={`${repo}/stargazers`}>
-          <Star size={17} />
-          <strong>{github.stars}</strong> stars
-        </a>
-        <a href={`${repo}/forks`}>
-          <GitFork size={17} />
-          <strong>{github.forks}</strong> forks
-        </a>
-        <a href={`${repo}/graphs/contributors`}>
-          <Users size={17} />
-          <strong>{github.contributors.length}</strong> contributor
-        </a>
-      </div>
-      <p class="stats-date">
-        GitHub snapshot · December 1, 2026 ·{" "}
-        <a href={`${repo}/graphs/contributors`}>Meet the contributors</a>
-      </p>
-      <div class="open-actions">
-        <a class="button button-secondary" href={source("CONTRIBUTING.md")}>
-          <Github size={18} />
-          Build with us
-        </a>
-        <a class="text-link" href={`${repo}/issues`}>
-          Find an issue
-        </a>
-      </div>
-      <p class="maintainer-note">
-        Created and maintained by{" "}
-        <a href="https://github.com/raman118">@raman118</a>.
-      </p>
-    </div>
-  </section>
-
-  <section
-    id="documentation"
-    class="section wrap docs-section"
-    aria-labelledby="docs-title"
-  >
-    <div class="docs-heading" data-reveal>
-      <div>
-        <span class="eyebrow">A GOOD PLACE TO START</span>
-        <h2 id="docs-title">
-          A little guidance.
-          <br />
-          <span>A lot of possibility.</span>
-        </h2>
-      </div>
-      <a class="button button-secondary" href="/docs/">
-        <BookOpen size={17} />
-        All documentation
-      </a>
-    </div>
-    <div class="docs-grid" data-reveal>
-      {docs.map((doc, i) => {
-        const Icon = docIcons[i];
-        return (
-          <a class="doc-link" href={`/docs/${doc.slug}/`}>
-            <Icon size={23} />
-            <h3>{doc.title}</h3>
-            <p>{doc.description}</p>
-            <span>Read guide</span>
-          </a>
-        );
-      })}
-    </div>
-  </section>
-  <section class="closing wrap" data-reveal>
-    <span class="eyebrow">THOUGHTFULLY BUILT. JUST GETTING STARTED.</span>
-    <h2>
-      Good things deserve
-      <br />a great <span>player.</span>
-    </h2>
-    <a class="button button-primary" href="#downloads">
-      <Download size={18} />
-      Discover RLC
-    </a>
-  </section>
 </Layout>

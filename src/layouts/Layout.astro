@@ -1,9 +1,10 @@
 ---
 import "../styles/fonts.css";
-import "../styles/global.css";
 import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/docs.css";
 import "../styles/shell.css";
-import { Github, Menu, Layers2 } from "lucide-react";
+import { Code2, Menu, Layers2 } from "lucide-react";
 import { source } from "../data/project";
 const {
   title = "RLC — Local media. In focus.",
@@ -75,7 +76,7 @@ const canonical = new URL(path, Astro.site);
           aria-label="GitHub"
           href="https://github.com/raman118/rlc"
         >
-          <Github size={19} aria-hidden="true" />
+          <Code2 size={19} aria-hidden="true" />
         </a>
         <button
           class="menu-toggle icon-button"

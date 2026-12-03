@@ -1,0 +1,151 @@
+/* Guide typography shared by the documentation routes */
+.docs-hero {
+  padding: var(--space-16) 0 var(--space-8);
+}
+.docs-hero h1,
+.guide h1 {
+  font-size: var(--type-display);
+  letter-spacing: -0.065em;
+  font-weight: 650;
+  line-height: 1.05;
+  margin: 0 0 var(--space-4);
+}
+.docs-index {
+  margin-bottom: var(--space-16);
+}
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.doc-link {
+  display: block;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--edge-radius);
+  background: var(--surface);
+}
+.doc-link:hover {
+  border-color: var(--edge);
+}
+.doc-link svg,
+.doc-link > span {
+  color: var(--accent);
+}
+.doc-link h2 {
+  margin: var(--space-2) 0;
+  font-size: 1.35rem;
+}
+.docs-status {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.docs-status strong {
+  color: var(--ink);
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 49rem);
+  gap: clamp(var(--space-6), 5vw, var(--space-16));
+  align-items: start;
+  padding-block: var(--space-16);
+}
+.guide-sidebar {
+  display: grid;
+  gap: var(--space-2);
+}
+.guide-sidebar > span {
+  color: var(--muted);
+}
+.guide-sidebar a {
+  min-height: 44px;
+  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  border-radius: 0.5rem;
+}
+.guide-sidebar a:hover,
+.guide-sidebar a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--surface);
+}
+.guide .breadcrumb {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  font-size: var(--type-control);
+  color: var(--muted);
+}
+.guide .lead {
+  font-size: 1.18rem;
+  margin-bottom: var(--space-6);
+}
+.guide h2 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.guide h3 {
+  margin-bottom: var(--space-2);
+}
+.guide p,
+.guide ul,
+.guide ol {
+  color: var(--muted);
+  line-height: 1.65;
+  margin-block: var(--space-2) var(--space-4);
+}
+.guide a:not(.button):not(.breadcrumb) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+.guide pre,
+.guide :not(pre) > code {
+  background: var(--recess);
+  border-radius: 0.45rem;
+  color: var(--ink);
+}
+.guide pre {
+  overflow: auto;
+  padding: var(--space-4);
+  font-size: var(--type-control);
+  line-height: 1.65;
+}
+.guide :not(pre) > code {
+  padding: 0.2em 0.35em;
+  overflow-wrap: anywhere;
+}
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-control);
+  line-height: 1.5;
+}
+.guide td,
+.guide th {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.guide th {
+  background: var(--surface);
+}
+.guide .source-note {
+  margin-top: var(--space-8);
+  font-size: var(--type-control);
+}
+@media (max-width: 760px) {
+  .guide-layout,
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
+  .guide-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

@@ -69,7 +69,7 @@ test("features, metrics, platform selection, modal, and keyboard controls", asyn
   ).not.toHaveAttribute("ssr", "");
   await page.getByRole("tab", { name: "Subtitles", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Never miss a word." }),
+    page.getByRole("heading", { name: "Embedded and external text" }),
   ).toBeVisible();
   await page.getByRole("tab", { name: "Subtitles", exact: true }).press("End");
   await expect(
@@ -278,4 +278,49 @@ test("small screens preserve page width and readable documentation", async ({
       ),
     ).toBe(true);
   }
+});
+
+test("preview plays the browser sample and restores keyboard focus", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/assets/rlc-sample.mp4")) requests.push(request.url());
+  });
+  await page.goto("/");
+  const play = page.getByRole("button", { name: "Play sample" });
+  await expect(play).toBeVisible();
+  expect(requests).toEqual([]);
+  await play.press("Space");
+  const dialog = page.getByRole("dialog", { name: "Browser sample" });
+  await expect(dialog).toBeVisible();
+  const video = dialog.locator("video");
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(play).toBeFocused();
+  expect(await page.locator(".preview-dialog video").evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
+});
+
+test("feature appearance comparison uses both genuine Linux captures", async ({ page }) => {
+  await page.goto("/");
+  const glass = page.getByRole("tab", { name: "Glass interface" });
+  await glass.scrollIntoViewIfNeeded();
+  await expect(page.locator('astro-island[component-url*="FeatureExplorer"]')).not.toHaveAttribute("ssr", "");
+  await glass.click();
+  const capture = page.getByRole("tabpanel", { name: "Glass interface" }).getByRole("img");
+  for (const appearance of ["Light", "Dark"]) {
+    await page.getByRole("button", { name: appearance, exact: true }).click();
+    const suffix = appearance === "Light" ? "-light.webp" : "rlc-interface.webp";
+    await expect.poll(() => capture.evaluate((element: HTMLImageElement) => element.currentSrc)).toMatch(suffix);
+  }
+});
+
+test("preview installer examples follow selected platform", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("status")).toContainText("checked live");
+  await page.getByRole("tab", { name: "Windows", exact: true }).click();
+  await page.getByText("Preview installation commands", { exact: true }).click();
+  await expect(page.getByText("The referenced assets are unpublished.", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("PowerShell install", { exact: true })).toContainText("rlc-install.ps1");
+  await page.getByRole("tab", { name: "macOS", exact: true }).click();
+  await expect(page.getByText("Preview installation commands", { exact: true })).toHaveCount(0);
 });
