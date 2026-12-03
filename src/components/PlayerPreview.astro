@@ -1,0 +1,187 @@
+---
+import { Maximize, Play, X } from "lucide-react";
+
+const darkCapture = "/assets/rlc-interface.webp";
+const lightCapture = "/assets/rlc-interface-light.webp";
+const sample = "/assets/rlc-sample.mp4";
+const captureAlt =
+  "RLC playing amber desert artwork on Linux, with a floating playback dock, seek bar and track controls.";
+const tools = [
+  {
+    mode: "sample",
+    className: "player-sample",
+    href: sample,
+    label: "Play sample",
+    text: "Play sample",
+    Icon: Play,
+    size: 16,
+  },
+  {
+    mode: "capture",
+    className: "icon-button player-expand",
+    href: darkCapture,
+    label: "Expand actual RLC interface screenshot",
+    Icon: Maximize,
+    size: 18,
+  },
+];
+---
+
+<figure class="player-showcase" data-player-preview>
+  <picture class="player-capture">
+    <source media="(prefers-color-scheme: light)" srcset={lightCapture} />
+    <img
+      src={darkCapture}
+      width="960"
+      height="540"
+      alt={captureAlt}
+      fetchpriority="high"
+    />
+  </picture>
+  <figcaption class="player-caption">
+    <span class="player-caption-copy">
+      <strong>RLC on Linux</strong>
+      <span>Local development capture</span>
+    </span>
+    <span class="glass player-tools">
+      {tools.map(({ mode, className, href, label, text, Icon, size }) => (
+        <>
+          <a
+            class={className}
+            href={href}
+            aria-label={label}
+            data-preview-fallback
+          >
+            <Icon size={size} aria-hidden="true" /> {text}
+          </a>
+          <button
+            class={className}
+            type="button"
+            aria-label={label}
+            aria-haspopup="dialog"
+            data-preview={mode}
+            hidden
+          >
+            <Icon size={size} aria-hidden="true" /> {text}
+          </button>
+        </>
+      ))}
+    </span>
+  </figcaption>
+
+  <dialog class="preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="preview-dialog-header">
+      <h2 id="preview-dialog-title">RLC on Linux</h2>
+      <form method="dialog">
+        <button
+          class="icon-button dialog-close"
+          type="submit"
+          aria-label="Close preview"
+          autofocus
+        >
+          <X size={23} aria-hidden="true" />
+        </button>
+      </form>
+    </div>
+    <div class="preview-dialog-panel" data-preview-panel="capture" hidden>
+      <picture>
+        <source media="(prefers-color-scheme: light)" srcset={lightCapture} />
+        <img
+          class="preview-dialog-media"
+          src={darkCapture}
+          width="960"
+          height="540"
+          alt={captureAlt}
+          loading="lazy"
+        />
+      </picture>
+      <p>Captured in a local Linux development build.</p>
+    </div>
+    <div class="preview-dialog-panel" data-preview-panel="sample" hidden>
+      <video
+        class="preview-dialog-media"
+        width="960"
+        height="540"
+        controls
+        playsinline
+        preload="none"
+        data-src={sample}
+        aria-label="Desert artwork sample"
+      >
+        <a href={sample}>Open the sample video</a>
+      </video>
+      <p>A silent browser preview of the artwork shown in RLC.</p>
+    </div>
+  </dialog>
+</figure>
+
+<script>
+  const preview = document.querySelector<HTMLElement>("[data-player-preview]");
+  const dialog = preview?.querySelector("dialog");
+  const title = dialog?.querySelector("h2");
+  const video = dialog?.querySelector("video");
+  const panels = dialog?.querySelectorAll<HTMLElement>("[data-preview-panel]");
+
+  if (
+    preview &&
+    typeof dialog?.showModal === "function" &&
+    title &&
+    video &&
+    panels
+  ) {
+    let trigger: HTMLButtonElement | undefined;
+
+    for (const button of preview.querySelectorAll<HTMLButtonElement>(
+      "button[data-preview]",
+    )) {
+      button.addEventListener("click", () => {
+        const isSample = button.dataset.preview === "sample";
+        trigger = button;
+        title.textContent = isSample ? "Browser sample" : "RLC on Linux";
+        for (const panel of panels) {
+          panel.hidden = panel.dataset.previewPanel !== button.dataset.preview;
+        }
+        dialog.showModal();
+
+        if (isSample) {
+          if (!video.hasAttribute("src")) video.src = video.dataset.src!;
+          void video.play().catch(() => {
+            // Native playback controls remain available if automatic playback fails.
+          });
+        } else {
+          video.pause();
+        }
+      });
+      button.hidden = false;
+    }
+
+    for (const fallback of preview.querySelectorAll<HTMLElement>(
+      "[data-preview-fallback]",
+    )) {
+      if (fallback === document.activeElement) {
+        const button = fallback.nextElementSibling;
+        if (button instanceof HTMLButtonElement) button.focus();
+      }
+      fallback.hidden = true;
+    }
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      ) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener("close", () => {
+      if (dialog.open) return;
+      video.pause();
+      trigger?.focus();
+    });
+  }
+</script>

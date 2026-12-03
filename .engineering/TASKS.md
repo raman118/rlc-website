@@ -1,0 +1,9 @@
+# Website redesign queue
+
+| ID | State | Depends on | Acceptance |
+| --- | --- | --- | --- |
+| WEB-01 | Complete | — | Shared tokens, site shell and authentic hero. Verify preview, keyboard, appearances and framing at three viewports. |
+| WEB-02 | In progress | WEB-01 | Feature demonstrations, chart, platform distribution and community. Keep raw benchmark evidence, release fallback and preview instructions. |
+| WEB-03 | Queued | WEB-02 | Documentation discovery and reference guides. Verify local links, site metadata, browser behavior and Lighthouse in both form factors. |
+
+Choose the first queued task whose dependencies are complete. Put results in [VERIFICATION.md](VERIFICATION.md) and create a local Git checkpoint before starting the next task.

@@ -1,10 +1,12 @@
 ---
 import "../styles/fonts.css";
 import "../styles/global.css";
-import { Github, Menu } from "lucide-react";
+import "../styles/tokens.css";
+import "../styles/shell.css";
+import { Github, Menu, Layers2 } from "lucide-react";
 import { source } from "../data/project";
 const {
-  title = "RLC — Your media. In its element.",
+  title = "RLC — Local media. In focus.",
   description = "Meet RLC, an open-source media player written in Rust. Explore verified Linux playback, subtitles, transparent benchmarks, and the architecture behind it.",
   path = "/",
 } = Astro.props;
@@ -17,7 +19,8 @@ const canonical = new URL(path, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#090909" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141620" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2ed" />
     <link rel="icon" type="image/svg+xml" href="/assets/rlc-icon.svg" />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
@@ -49,18 +52,16 @@ const canonical = new URL(path, Astro.site);
       Skip to content
     </a>
     <header class="site-header">
-      <div class="nav-shell">
+      <div class="nav-shell glass">
         <a href="/" class="brand" aria-label="RLC home">
           <img src="/assets/rlc-icon.svg" alt="" width="34" height="34" />
           <span>
-            rlc<span class="brand-period">.</span>
+            RLC
           </span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="/" aria-current={path === "/" ? "page" : undefined}>
-            Home
-          </a>
           <a href="/#features">Features</a>
+          <a href="/#performance">Benchmarks</a>
           <a href="/#downloads">Downloads</a>
           <a
             href="/docs/"
@@ -70,14 +71,15 @@ const canonical = new URL(path, Astro.site);
           </a>
         </nav>
         <a
-          class="nav-github"
+          class="nav-github icon-button"
           aria-label="GitHub"
           href="https://github.com/raman118/rlc"
         >
-          <Github size={17} /> <span>GitHub</span>
+          <Github size={19} aria-hidden="true" />
         </a>
         <button
           class="menu-toggle icon-button"
+          hidden
           aria-label="Open navigation"
           aria-expanded="false"
           aria-controls="mobile-nav"
@@ -87,16 +89,17 @@ const canonical = new URL(path, Astro.site);
       </div>
       <nav
         id="mobile-nav"
-        class="mobile-nav"
+        class="mobile-nav glass"
         aria-label="Mobile navigation"
         hidden
       >
-        <a href="/">Home</a>
         <a href="/#features">Features</a>
+        <a href="/#performance">Benchmarks</a>
         <a href="/#downloads">Downloads</a>
         <a href="/docs/">Documentation</a>
         <a href="https://github.com/raman118/rlc">GitHub</a>
       </nav>
+      <noscript><nav class="mobile-nav glass mobile-fallback" aria-label="Mobile navigation"><a href="/#features">Features</a><a href="/#downloads">Downloads</a><a href="/docs/">Documentation</a></nav></noscript>
     </header>
     <main id="main">
       <slot />
@@ -106,7 +109,7 @@ const canonical = new URL(path, Astro.site);
         <div>
           <a href="/" class="brand">
             <img src="/assets/rlc-icon.svg" alt="" width="32" height="32" />
-            <span>rlc.</span>
+            <span>RLC</span>
           </a>
           <p>
             Made for media.
@@ -143,7 +146,7 @@ const canonical = new URL(path, Astro.site);
         <a href="https://github.com/raman118/rlc/blob/main/LICENSE">
           LGPL-2.1-or-later
         </a>
-        <span>Built with Rust. Shared with everyone.</span>
+        <button class="surface-toggle" type="button" aria-pressed="false" hidden><Layers2 size={16} aria-hidden="true" /> Solid surfaces</button>
       </div>
     </footer>
     <script>
@@ -179,20 +182,19 @@ const canonical = new URL(path, Astro.site);
           toggle.focus();
         }
       });
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const observer = new IntersectionObserver(
-          (entries) =>
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-              }
-            }),
-          { threshold: 0.08 },
-        );
-        document.querySelectorAll("[data-reveal]").forEach((el) => {
-          el.classList.add("will-reveal");
-          observer.observe(el);
+      if (toggle) toggle.hidden = false;
+      const surface = document.querySelector<HTMLButtonElement>(".surface-toggle");
+      if (surface) {
+        const apply = (solid: boolean) => {
+          document.documentElement.toggleAttribute("data-solid-surfaces", solid);
+          surface.setAttribute("aria-pressed", String(solid));
+        };
+        try { apply(localStorage.getItem("rlc-solid-surfaces") === "true"); } catch {}
+        surface.hidden = false;
+        surface.addEventListener("click", () => {
+          const solid = surface.getAttribute("aria-pressed") !== "true";
+          apply(solid);
+          try { localStorage.setItem("rlc-solid-surfaces", String(solid)); } catch {}
         });
       }
     </script>

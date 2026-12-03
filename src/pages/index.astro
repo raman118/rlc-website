@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PlayerPreview from "../components/PlayerPreview";
+import PlayerPreview from "../components/PlayerPreview.astro";
 import FeatureExplorer from "../components/FeatureExplorer";
 import Benchmarks from "../components/Benchmarks";
 import Downloads from "../components/Downloads";
@@ -25,62 +25,29 @@ const docIcons = [Download, Play, Wrench, Code2];
 ---
 
 <Layout>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-atmosphere" aria-hidden="true"></div>
-    <div class="hero-copy wrap">
-      <a href="#open-source" class="release-badge">
-        <span>INTRODUCING RLC</span>
-        <span class="badge-divider"></span>Open source. Written in Rust.
-      </a>
-      <h1 id="hero-title">
-        Your media.
-        <br />
-        <span>In its element.</span>
-      </h1>
-      <p>
-        A new home for the things you love to watch.
-        <br class="desktop-break" /> An open-source media player, thoughtfully
-        built in Rust.
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-status"><span aria-hidden="true"></span> Linux development preview</p>
+      <h1 id="hero-title">Local media.<br />In focus.</h1>
+      <p class="hero-lead">
+        RLC is an open-source desktop player for the video and audio you keep. Built in Rust.
       </p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#downloads">
-          <Download size={18} />
-          Get RLC
-        </a>
-        <a class="button button-secondary" href={repo}>
-          <Github size={18} />
-          Explore the source
-        </a>
+        <a class="button button-primary" href="#downloads">Release status <Download size={17} aria-hidden="true" /></a>
+        <a class="button button-secondary" href={repo}><Github size={17} aria-hidden="true" /> GitHub</a>
       </div>
-      <span class="hero-note">
-        Free & open source <i /> Linux first <i /> Early development
-      </span>
     </div>
-    <div class="hero-preview wrap">
-      <PlayerPreview client:load />
-    </div>
-    <div class="hero-foundations wrap">
-      <span>GOOD FOUNDATIONS. GREAT POSSIBILITIES.</span>
-      <div>
-        <span>
-          <Code2 size={19} />
-          Built in Rust
-        </span>
-        <span>
-          <Play size={19} />
-          FFmpeg decoding
-        </span>
-        <span>
-          <Captions size={20} />
-          Text subtitles
-        </span>
-        <span>
-          <ShieldCheck size={19} />
-          LGPL licensed
-        </span>
-      </div>
+    <div class="hero-preview">
+      <PlayerPreview />
     </div>
   </section>
+
+  <div class="hero-index wrap" aria-label="Product highlights">
+    <a href="#features"><Play size={19} aria-hidden="true" />Video &amp; audio</a>
+    <a href="#features"><Captions size={20} aria-hidden="true" />Subtitle tracks</a>
+    <a href="#performance"><AudioLines size={20} aria-hidden="true" />Playback benchmarks</a>
+    <a href="/docs/development/"><Code2 size={20} aria-hidden="true" />Built in Rust</a>
+  </div>
 
   <section
     id="features"

@@ -17,7 +17,7 @@ test("complete page, honest releases, healthy assets and responsive layout", asy
   });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Your media. In its element." }),
+    page.getByRole("heading", { name: "Local media. In focus." }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "No verified download available yet" }),
@@ -207,7 +207,7 @@ test("useful without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4321/");
   await expect(
-    page.getByRole("heading", { name: "Your media. In its element." }),
+    page.getByRole("heading", { name: "Local media. In focus." }),
   ).toBeVisible();
   await expect(
     page.getByText("No verified download available yet"),
