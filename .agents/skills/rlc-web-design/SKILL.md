@@ -1,14 +1,12 @@
 ---
 name: rlc-web-design
-description: Design, implement, or review the RLC website using its shared tokens, component patterns, product evidence, and browser verification workflow.
+description: Design, implement, or review the RLC website using its white editorial design system, authentic product media, and browser verification workflow.
 ---
 
 # RLC website design
 
-Read [DESIGN.md](../../../DESIGN.md) and use the semantic tokens in `src/styles/tokens.css`. Extend shared primitives when the same interaction occurs across pages.
+Read [DESIGN.md](../../../DESIGN.md) and use the exact palette and shared dimensions in `src/styles/tokens.css`. Keep white as the default appearance. Use full-width white, silver and black sections in the documented order. Center the hero headline and native capture. Keep the full-width navigation 48px high with a 1024px inner width. Reserve translucency for navigation and interactive preview controls. Use the documented typography, 8px spacing, and editorial and showcase widths.
 
-Lead with the native product capture. Use warm highlights drawn from the RLC artwork and reserve glass for floating navigation and media controls. Keep documentation and measurements on solid, legible surfaces.
+Start with real application captures. Capture welcome, settings, playback and its floating controls using the latest available local build, without changing the application checkout. Preserve provenance and the application colors. Label the browser media sample and diagrams distinctly. Check feature and platform claims against dated references or the read-only application checkout. Keep benchmark inputs, methodology, and limitations linked. List a download only when a published asset matches its platform.
 
-Check application claims against dated local references or the read-only application checkout. Label a local build, site media preview, or explanatory diagram in place. Keep raw benchmark inputs and limitations linked. List a package as downloadable only when its published asset and platform match.
-
-Verify the production build in a browser at 360–390px, around 768px and 1440px. Check light and dark, keyboard focus, reduced motion and solid-surface preferences. Record screenshots, observed defects, and actual audit results in `.engineering/VERIFICATION.md`.
+Build and launch the site locally. Capture and visually inspect full pages at 1920 × 1080, 1440 × 900, 768 × 1024 and 390 × 844 for homepage composition changes. Check keyboard focus, release status, reduced motion and reduced transparency. Verify documentation, navigation, links and interactive features. Record actual checks and defects corrected in `.engineering/VERIFICATION.md` before creating a local Git checkpoint.

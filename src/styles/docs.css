@@ -5,13 +5,13 @@
 .docs-hero h1,
 .guide h1 {
   font-size: clamp(2.35rem, 6.5vw, 5rem);
-  letter-spacing: -0.065em;
-  font-weight: 650;
+  letter-spacing: -0.045em;
+  font-weight: 600;
   line-height: 1.05;
   margin: 0 0 var(--space-4);
 }
 .docs-hero h1 {
-  font-size: clamp(2.35rem, 7vw, 6rem);
+  font-size: var(--type-section);
 }
 .docs-hero > p {
   max-width: 45ch;
@@ -37,7 +37,7 @@
   padding-inline: var(--space-4) var(--space-2);
   border: 1px solid var(--edge);
   border-radius: 0.8rem;
-  background: var(--surface);
+  background: var(--background-secondary);
   color: var(--accent);
 }
 .docs-search-field:focus-within {
@@ -103,7 +103,7 @@
   padding: var(--space-4);
   border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: var(--surface);
+  background: var(--background-secondary);
 }
 .docs-status strong {
   color: var(--ink);
@@ -117,7 +117,7 @@
 }
 .guide-sidebar {
   position: sticky;
-  top: 6rem;
+  top: calc(var(--nav-height) + var(--space-2));
   max-height: calc(100svh - 7rem);
   overflow: auto;
 }
@@ -162,8 +162,8 @@
 }
 .guide-sidebar a:hover,
 .guide-sidebar a[aria-current="page"] {
-  color: var(--accent);
-  background: var(--surface);
+  color: var(--text-primary);
+  background: var(--background-secondary);
 }
 .guide .breadcrumb {
   display: inline-block;
@@ -197,7 +197,7 @@
 .guide ul,
 .guide ol {
   color: var(--muted);
-  line-height: 1.65;
+  line-height: 1.5;
   margin-block: var(--space-2) var(--space-4);
 }
 .guide a:not(.button):not(.breadcrumb) {
@@ -215,7 +215,7 @@
   overflow: auto;
   padding: var(--space-4);
   font-size: var(--type-control);
-  line-height: 1.65;
+  line-height: 1.5;
 }
 .guide :not(pre) > code {
   padding: 0.2em 0.35em;
@@ -235,7 +235,7 @@
   overflow-wrap: anywhere;
 }
 .guide th {
-  background: var(--surface);
+  background: var(--background-secondary);
 }
 .guide .source-note {
   margin-top: var(--space-8);
@@ -258,7 +258,7 @@
   .guide-nav-details {
     border: 1px solid var(--line);
     border-radius: 0.75rem;
-    background: var(--surface);
+    background: var(--background-secondary);
   }
   .guide-nav-details summary {
     display: list-item;

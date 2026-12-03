@@ -40,13 +40,19 @@ test("reduced motion and solid surfaces preserve usable content", async ({
     "animation-name",
     "none",
   );
-  await expect(page.locator(".nav-shell")).toHaveCSS("backdrop-filter", "none");
+  await expect(page.locator(".site-header")).toHaveCSS(
+    "backdrop-filter",
+    "none",
+  );
 
   await session.send("Emulation.setEmulatedMedia", { features: [] });
   const toggle = page.getByRole("button", { name: "Solid surfaces" });
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".nav-shell")).toHaveCSS("backdrop-filter", "none");
+  await expect(page.locator(".site-header")).toHaveCSS(
+    "backdrop-filter",
+    "none",
+  );
   await page.reload();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
 });

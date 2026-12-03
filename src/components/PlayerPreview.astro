@@ -2,7 +2,6 @@
 import { Maximize, Play, X } from "lucide-react";
 
 const darkCapture = "/assets/rlc-interface.webp";
-const lightCapture = "/assets/rlc-interface-light.webp";
 const sample = "/assets/rlc-sample.mp4";
 const captureAlt =
   "RLC playing amber desert artwork on Linux, with a floating playback dock, seek bar and track controls.";
@@ -29,7 +28,6 @@ const tools = [
 
 <figure class="player-showcase" data-player-preview>
   <picture class="player-capture">
-    <source media="(prefers-color-scheme: light)" srcset={lightCapture} />
     <img
       src={darkCapture}
       width="960"
@@ -40,8 +38,7 @@ const tools = [
   </picture>
   <figcaption class="player-caption">
     <span class="player-caption-copy">
-      <strong>RLC on Linux</strong>
-      <span>Local development build</span>
+      <span>RLC on Linux · Development preview</span>
     </span>
     <span class="glass player-tools">
       {tools.map(({ mode, className, href, label, text, Icon, size }) => (
@@ -85,7 +82,6 @@ const tools = [
     </div>
     <div class="preview-dialog-panel" data-preview-panel="capture" hidden>
       <picture>
-        <source media="(prefers-color-scheme: light)" srcset={lightCapture} />
         <img
           class="preview-dialog-media"
           src={darkCapture}

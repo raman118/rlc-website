@@ -1,7 +1,11 @@
 # RLC product media
 
-The interface WebPs are window-only captures made on December 3, 2026 from the available Linux x86-64 local development build of RLC. The executable SHA-256 was `71110167114fd3df2051644138bff050aa4e29761b3aef5b23f86bb3c392f171`. Capture used a 960×540 X11 window. The application checkout includes local changes. The images preserve the captured interface and were converted to WebP for delivery.
+The six interface WebPs were captured from the latest available local Linux x86-64 RLC 0.1.0 preview build on December 4, 2026 (Asia/Kolkata). The executable at `target/release/rlc` matched the application's preview candidate and had SHA-256 `44a67ccb11c4bf9295fb9c323482d08a2e256ceee21b0cdfe5c952300c3409e1`. The application checkout has local changes. The captures use a 960×540 X11 window. Each image preserves the native UI, converted to WebP for delivery.
 
-`rlc-sample.mp4` is an eight-second, silent H.264 pan of the website’s original `still.svg` artwork. RLC played that exact clip for the captures. The website's separate media preview plays it through the browser.
+- `rlc-welcome.webp` shows the welcome screen with no file opened.
+- `rlc-settings.webp` shows native appearance and accessibility settings.
+- `rlc-interface.webp` and `rlc-interface-light.webp` show playback with the native floating controls in dark and light appearance.
+- `rlc-interface-subtitles.webp` shows an original one-line SRT cue.
+- `rlc-interface-queue.webp` shows the sample and a second copy queued from a local M3U file.
 
-The subtitle capture uses an original one-line SRT cue. The playlist capture shows the sample and a second local copy queued from an M3U file. Both use the same window capture setup.
+`rlc-sample.mp4` is an eight-second silent H.264 pan of the website's original `still.svg` artwork. RLC played this clip for the captures. The website's separate sample control plays the clip through the browser.

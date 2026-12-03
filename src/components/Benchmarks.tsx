@@ -45,12 +45,7 @@ export default function Benchmarks() {
       <div className="chart-rows" aria-live="polite">
         {values.map((p) => (
           <div className={`chart-row ${p.ours ? "ours" : ""}`} key={p.id}>
-            <span className="chart-player">
-              {p.ours && (
-                <img src="/assets/rlc-icon.svg" width="24" height="24" alt="" />
-              )}
-              {p.label}
-            </span>
+            <span className="chart-player">{p.label}</span>
             <div className="bar-track" aria-hidden="true">
               <div
                 className="bar"

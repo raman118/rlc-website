@@ -42,3 +42,11 @@ Lighthouse 13.6.0 used headless Chromium on Linux and the documented local Brotl
 | Documentation desktop | 100 | 100 | 100 | 100 | 0.2 s |
 
 All four runs passed the console-error audit. Mobile homepage CLS was 0.00085 and the other runs recorded zero. The earlier uncompressed mobile result of 91 for performance remains in [the original verification report](../evidence/README.md). This checkpoint covers local Chromium and automated accessibility checks. Cloudflare delivery, other browser engines, physical devices, and screen-reader behavior remain unverified.
+
+## WEB-05 · White editorial redesign
+
+- Reviewed the [Mac](https://www.apple.com/mac/), [iPhone](https://www.apple.com/iphone/) and [macOS](https://www.apple.com/os/macos/) product pages in Chromium. The reference review covered their compact navigation, full-width transitions, headline scale and use of product imagery.
+- Verified the ten specified computed palette values, white canvas under a dark OS preference, section order, 48px header and 1024px navigation cap, desktop typography, 1100px editorial cap, 1400px showcase cap, 1200px hero image at 16:9, and 96–128px desktop section padding.
+- Captured and inspected all four requested viewport sizes. The visual pass corrected the hero description's line break and kept all feature tabs on one line at 768px. The link review replaced a GitHub stargazer link that returned 404 with the recorded star count.
+- Recaptured six native application views from the available local preview executable without modifying the application checkout. Both benchmark JSON files and the product reference snapshots match the starting revision. The live GitHub endpoint returned an empty releases list.
+- Final browser evidence and Lighthouse reports are in [evidence/editorial](../evidence/editorial/README.md).

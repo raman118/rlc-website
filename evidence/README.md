@@ -1,4 +1,6 @@
-# Redesign verification
+# Earlier redesign verification
+
+See [WEB-05 verification](editorial/README.md) for the current white editorial site.
 
 Verified the production build on December 4, 2026 in Asia/Kolkata. The Lighthouse reports record December 3 in UTC.
 

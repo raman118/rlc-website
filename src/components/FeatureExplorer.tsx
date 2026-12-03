@@ -1,15 +1,5 @@
 import { useId, useState } from "react";
-import {
-  AudioLines,
-  Blocks,
-  Captions,
-  Check,
-  Cpu,
-  Keyboard,
-  Layers2,
-  ListVideo,
-  Play,
-} from "lucide-react";
+import { Cpu } from "lucide-react";
 
 const darkCapture = "/assets/rlc-interface.webp";
 const lightCapture = "/assets/rlc-interface-light.webp";
@@ -19,7 +9,6 @@ const features = [
     id: "playback",
     label: "Playback",
     title: "All the controls, within reach",
-    icon: Play,
     text: "Play local video and audio. Seek, adjust volume or speed, and switch to fullscreen from a dock that hides during playback after inactivity.",
     details: [
       "Local files and drag and drop",
@@ -33,7 +22,6 @@ const features = [
     id: "glass",
     label: "Glass interface",
     title: "Glass shaped by the picture",
-    icon: Layers2,
     text: "The floating dock samples the video behind it. Follow your system appearance or choose light or dark in settings.",
     details: [
       "Light and dark appearances",
@@ -50,7 +38,6 @@ const features = [
     id: "subtitles",
     label: "Subtitles",
     title: "Embedded and external text",
-    icon: Captions,
     text: "Select an embedded text track from the dock, or open a subtitle file. Cues follow the media timeline as you play and seek.",
     details: [
       "SRT, ASS and SSA",
@@ -64,7 +51,6 @@ const features = [
     id: "playlist",
     label: "Playlist",
     title: "A queue for local media",
-    icon: ListVideo,
     text: "Open an M3U or M3U8 playlist of local files. Choose an entry from the queue or let playback advance at the end of a file.",
     details: [
       "Previous and next controls",
@@ -78,7 +64,6 @@ const features = [
     id: "sync",
     label: "Synchronization",
     title: "One timeline for audio and video",
-    icon: AudioLines,
     text: "When a file has audio, the player uses audio timing to schedule video. Video-only playback uses a monotonic clock.",
     details: [
       "Audio-led scheduling",
@@ -95,7 +80,6 @@ const features = [
     id: "hardware",
     label: "Acceleration",
     title: "Optional decoding on Linux",
-    icon: Cpu,
     text: "Build with VAAPI for hardware decoding on compatible devices. Unsupported devices and codecs use software decoding.",
     details: [
       "VAAPI enabled at build time",
@@ -112,7 +96,6 @@ const features = [
     id: "rust",
     label: "Architecture",
     title: "Rust at the core.",
-    icon: Blocks,
     text: "Seven Rust libraries divide the work. FFmpeg demuxes and decodes, wgpu presents video, and cpal delivers audio.",
     details: [
       "Backend-independent core",
@@ -313,7 +296,6 @@ export default function FeatureExplorer() {
               document.getElementById(tabId(next))?.focus();
             }}
           >
-            <feature.icon size={18} aria-hidden="true" />
             {feature.label}
           </button>
         ))}
@@ -330,20 +312,22 @@ export default function FeatureExplorer() {
           hidden={index !== active}
         >
           <div className="feature-content">
+            <figure className={`feature-visual ${feature.id}`}>
+              <FeatureVisual feature={feature} />
+              <figcaption className="visual-caption">
+                {feature.caption}
+              </figcaption>
+            </figure>
             <div className="feature-copy">
               <h3>{feature.title}</h3>
               <p>{feature.text}</p>
               <ul>
                 {feature.details.map((detail) => (
-                  <li key={detail}>
-                    <Check size={16} aria-hidden="true" />
-                    {detail}
-                  </li>
+                  <li key={detail}>{detail}</li>
                 ))}
               </ul>
               {feature.id === "playback" && (
                 <div className="feature-shortcuts">
-                  <Keyboard size={17} aria-hidden="true" />
                   <span>
                     <kbd>Space</kbd> Pause
                   </span>
@@ -356,12 +340,6 @@ export default function FeatureExplorer() {
                 {feature.guide.label}
               </a>
             </div>
-            <figure className={`feature-visual ${feature.id}`}>
-              <FeatureVisual feature={feature} />
-              <figcaption className="visual-caption">
-                {feature.caption}
-              </figcaption>
-            </figure>
           </div>
         </div>
       ))}

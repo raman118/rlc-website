@@ -3,9 +3,7 @@ import {
   Apple,
   Check,
   CircleAlert,
-  Code2,
   Copy,
-  Download,
   Monitor,
   Terminal,
 } from "lucide-react";
@@ -191,7 +189,6 @@ export default function Downloads() {
   }, []);
 
   const info = platformInfo[platform];
-  const Icon = info.icon;
   const packages = getPackages(release, platform, architecture);
   const [primary, ...others] = packages;
   const appImage = packages.find((asset) => asset.format === "AppImage");
@@ -262,9 +259,6 @@ export default function Downloads() {
         tabIndex={0}
       >
         <div className="download-platform">
-          <div className="os-icon">
-            <Icon size={25} aria-hidden="true" />
-          </div>
           <div>
             <h3>RLC for {platform}</h3>
             <p>{info.detail}</p>
@@ -317,10 +311,11 @@ export default function Downloads() {
         </dl>
         <div className="download-actions">
           <a
-            className="button button-primary"
+            className={
+              primary ? "button button-primary" : "text-link release-link"
+            }
             href={primary?.url ?? `${repo}/releases`}
           >
-            <Download size={17} aria-hidden="true" />
             {primary ? `Download ${primary.format}` : "Check GitHub Releases"}
           </a>
           {primary && release && (
@@ -343,7 +338,6 @@ export default function Downloads() {
         <div className="command-box">
           <div>
             <span>
-              <Code2 size={16} aria-hidden="true" />{" "}
               {appImage
                 ? "Run after checksum verification"
                 : "Build from a configured source checkout"}
