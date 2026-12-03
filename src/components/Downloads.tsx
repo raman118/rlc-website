@@ -301,8 +301,9 @@ export default function Downloads() {
           <div>
             <dt>Package formats</dt>
             <dd>
-              {info.formats}
-              {!primary && " · tooling only"}
+              {primary
+                ? packages.map(({ format }) => format).join(", ")
+                : `${info.formats} · tooling only`}
             </dd>
           </div>
           <div>

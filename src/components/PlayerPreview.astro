@@ -107,10 +107,14 @@ const tools = [
         preload="none"
         data-src={sample}
         aria-label="Desert artwork sample"
+        aria-describedby="preview-sample-description"
       >
         <a href={sample}>Open the sample video</a>
       </video>
-      <p>A silent browser preview of the artwork shown in RLC.</p>
+      <p id="preview-sample-description">
+        This silent preview pans across layers of amber desert dunes beneath a
+        pale sun.
+      </p>
     </div>
   </dialog>
 </figure>

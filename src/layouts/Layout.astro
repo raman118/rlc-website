@@ -106,7 +106,7 @@ const canonical = new URL(path, Astro.site);
           aria-expanded="false"
           aria-controls="mobile-nav"
         >
-          <Menu size={23} />
+          <Menu size={23} aria-hidden="true" />
         </button>
       </div>
       <nav
@@ -118,7 +118,12 @@ const canonical = new URL(path, Astro.site);
         <a href="/#features">Features</a>
         <a href="/#performance">Benchmarks</a>
         <a href="/#downloads">Downloads</a>
-        <a href="/docs/">Documentation</a>
+        <a
+          href="/docs/"
+          aria-current={path.startsWith("/docs") ? "page" : undefined}
+        >
+          Documentation
+        </a>
         <a href="https://github.com/raman118/rlc">GitHub</a>
       </nav>
       <noscript>
@@ -184,6 +189,7 @@ const canonical = new URL(path, Astro.site);
     <script>
       const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
       const menu = document.querySelector<HTMLElement>("#mobile-nav");
+      const header = toggle?.closest("header");
       function closeMenu() {
         if (toggle && menu) {
           menu.hidden = true;
@@ -205,6 +211,11 @@ const canonical = new URL(path, Astro.site);
       menu
         ?.querySelectorAll("a")
         .forEach((a) => a.addEventListener("click", closeMenu));
+      document.addEventListener("focusin", (event) => {
+        if (!menu?.hidden && !header?.contains(event.target as Node)) {
+          closeMenu();
+        }
+      });
       document.addEventListener("keydown", (e) => {
         if (
           e.key === "Escape" &&

@@ -24,3 +24,21 @@ The existing repo provides Astro static builds, three Playwright Chromium viewpo
 - Verified the static build with Node.js 22.23.4. The extended Playwright suite passed 45 checks with six intentional viewport skips. Both light and dark passed the axe suite, including all docs routes.
 - Lighthouse 13.6.0 recorded homepage 99/100/100/100 mobile and 100/100/100/100 desktop under local Brotli delivery. Documentation scored 100 across both profiles. The uncompressed mobile comparison scored 91/100/100/100. See the [verification report](../evidence/README.md) for conditions, limitations, and captured artifacts.
 - Font preload and moving the entrance animation to the action group eliminated measured layout shift. The Open Graph JPEG uses the captured Linux interface. Unused Motion and Tailwind dependencies were removed. Benchmark inputs still match the starting revision.
+
+## WEB-04 · Closeout and regression verification
+
+- Independent review found three release and accessibility refinements. The compact navigation closes when focus enters the page. The download panel lists only the formats with matching assets for published releases. The silent browser video has a visible description of the scene associated with the video.
+- The static production build with Node.js 26.12.0 passed with zero Astro errors, warnings, or hints. Playwright passed 45 checks with six viewport-specific skips in Chromium 155.0.8059.84. The suite exercised keyboard menu exit, the AppImage-only release fixture, the video's accessible description, axe in both color schemes, and local links and fragments across all eight indexed routes.
+- Captured and reviewed the changed views at 1440×1000, 768×1024, and 390×844 in light and dark, including the mobile menu and the next focused link. The unchanged homepage composition remains represented by the committed preview images. Fresh captures and raw Lighthouse reports are available locally in `.cache/web-04/`.
+- Verified on December 4, 2026 local time that the public GitHub Releases page showed zero releases. Both benchmark JSON files still match the pre-redesign revision `0b9d0cf`.
+
+Lighthouse 13.6.0 used headless Chromium on Linux and the documented local Brotli audit server. Mobile used simulated throttling and desktop used the Lighthouse desktop preset.
+
+| Page and profile | Performance | Accessibility | Best practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Homepage mobile | 99 | 100 | 100 | 100 | 2.1 s |
+| Homepage desktop | 100 | 100 | 100 | 100 | 0.5 s |
+| Documentation mobile | 100 | 100 | 100 | 100 | 0.8 s |
+| Documentation desktop | 100 | 100 | 100 | 100 | 0.2 s |
+
+All four runs passed the console-error audit. Mobile homepage CLS was 0.00085 and the other runs recorded zero. The earlier uncompressed mobile result of 91 for performance remains in [the original verification report](../evidence/README.md). This checkpoint covers local Chromium and automated accessibility checks. Cloudflare delivery, other browser engines, physical devices, and screen-reader behavior remain unverified.

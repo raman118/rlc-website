@@ -124,6 +124,12 @@ test("live release integration uses only actual matching GitHub assets", async (
   await expect(
     page.getByRole("link", { name: "Download AppImage" }),
   ).toHaveAttribute("href", url);
+  await expect(
+    page
+      .locator(".package-details > div")
+      .filter({ hasText: "Package formats" })
+      .locator("dd"),
+  ).toHaveText("AppImage");
   await page.getByRole("tab", { name: "Windows", exact: true }).click();
   await expect(
     page.getByText("No verified download available yet"),
@@ -157,6 +163,14 @@ test("mobile navigation opens, navigates, and closes", async ({
     page.getByRole("navigation", { name: "Mobile navigation" }),
   ).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Mobile navigation" });
+  await nav.getByRole("link", { name: "GitHub" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(nav).not.toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Release status" }),
+  ).toBeFocused();
+
+  await menu.click();
   await nav.getByRole("link", { name: "Features", exact: true }).focus();
   await page.setViewportSize({ width: 1000, height: 850 });
   await expect(nav).not.toBeVisible();
@@ -266,6 +280,9 @@ test("preview plays the browser sample and restores keyboard focus", async ({
   const dialog = page.getByRole("dialog", { name: "Browser sample" });
   await expect(dialog).toBeVisible();
   const video = dialog.locator("video");
+  await expect(video).toHaveAccessibleDescription(
+    "This silent preview pans across layers of amber desert dunes beneath a pale sun.",
+  );
   await expect
     .poll(() =>
       video.evaluate((element: HTMLVideoElement) => element.currentTime),
