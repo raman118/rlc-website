@@ -54,3 +54,7 @@ All four runs passed the console-error audit. Mobile homepage CLS was 0.00085 an
 ## Platform availability and homepage
 
 The production build generated nine pages. Playwright passed 45 tests across desktop, tablet and mobile, with six skipped. The suite covered documentation links, platform switching, keyboard navigation, contrast and reduced motion. Full-page Chromium captures at 1920×1080, 1440×900, 768×1024 and 390×844 showed the platform announcement above the player preview. Measured document width matched each viewport. Captures are local to the application checkout under target/website-*.png.
+
+## Homepage player framing and interface gallery
+
+The production build generated all nine pages. Chromium full-page captures at 1920×1080, 1440×900, 768×1024 and 390×844 showed the centered player and its controls in one frame, alternating gallery rows on larger screens and a single column on mobile. Document width matched each viewport. Local captures are under the application checkout’s target/refresh-*.jpg. The production Playwright suite passed 45 checks with six skipped, including automated accessibility, keyboard navigation, the sample player, documentation links and release selection.

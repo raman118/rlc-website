@@ -167,7 +167,7 @@ test("mobile navigation opens, navigates, and closes", async ({
   await page.keyboard.press("Tab");
   await expect(nav).not.toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Release status" }),
+    page.getByRole("link", { name: "Linux preview" }),
   ).toBeFocused();
 
   await menu.click();

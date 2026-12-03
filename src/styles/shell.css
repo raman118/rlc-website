@@ -88,14 +88,15 @@
 }
 
 .section.hero {
-  padding-top: var(--space-12);
+  padding-top: var(--space-8);
 }
 .hero-copy {
   text-align: center;
 }
 .platform-outlook {
   margin: var(--space-2) 0 0;
-  font-size: 1rem;
+  font-size: var(--type-control);
+  color: var(--muted);
 }
 .hero h1 {
   margin: 0;
@@ -130,11 +131,15 @@
   text-decoration: underline;
 }
 .hero-preview {
-  max-width: 75rem;
+  max-width: 60rem;
   margin-top: var(--space-6);
 }
 .player-showcase {
   margin: 0;
+  overflow: hidden;
+  border-radius: var(--edge-radius);
+  background: var(--cinematic-background);
+  box-shadow: var(--media-shadow);
 }
 .player-capture,
 .player-capture img {
@@ -142,9 +147,7 @@
   width: 100%;
 }
 .player-capture {
-  overflow: hidden;
-  border-radius: var(--edge-radius);
-  box-shadow: var(--media-shadow);
+  background: var(--cinematic-background);
 }
 .player-caption {
   display: flex;
@@ -152,11 +155,12 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-1) var(--space-2);
-  margin-top: var(--space-2);
-  color: var(--muted);
+  padding: var(--space-1) var(--space-2);
+  color: var(--cinematic-text);
   font-size: var(--type-caption);
 }
 .player-tools {
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: var(--space-1);
