@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --background-secondary: #f5f5f7;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --border: #d2d2d7;
+  --cinematic-background: #000000;
+  --cinematic-text: #f5f5f7;
+  --cinematic-link: #2997ff;
+
+  --canvas: var(--background);
+  --surface: var(--background);
+  --recess: var(--background-secondary);
+  --raised: #ebebf0;
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border);
+  --edge: #85858a;
+  --link: var(--accent);
+  --focus: var(--accent);
+  --button-text: #ffffff;
+  --glass-fill: rgb(255 255 255 / 88%);
+  --glass-blur: blur(14px);
+  --media-shadow: 0 16px 48px rgb(0 0 0 / 15%);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "Inter Variable",
+    sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --type-display: 5rem;
+  --type-section: 3.5rem;
+  --type-subsection: 2rem;
+  --type-body: 1.0625rem;
+  --type-control: 0.875rem;
+  --type-caption: 0.8125rem;
+  --type-nav: 0.8125rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+  --frame: 68.75rem;
+  --showcase: 87.5rem;
+  --nav-width: 64rem;
+  --nav-height: 3rem;
+  --gutter: clamp(1rem, 3vw, 3rem);
+  --edge-radius: 0.75rem;
+  --pill: 999px;
+  --feedback: 160ms ease;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --type-display: clamp(2.75rem, 8vw, 4.5rem);
+    --type-section: clamp(2.25rem, 6.5vw, 3.5rem);
+    --type-subsection: clamp(1.5rem, 4vw, 2rem);
+  }
+}
+
+:root[data-solid-surfaces] {
+  --glass-fill: var(--background);
+  --glass-blur: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: var(--background);
+    --glass-blur: none;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "inspectedAt": "2026-12-03",
+  "checkoutBaseCommit": "aae89ace97a2233012dfeec51e5fdaa9c3277ba9",
+  "note": "The read-only RLC checkout contained unpublished working changes. These snapshots document local behavior and distribution evidence.",
+  "files": {
+    "DISTRIBUTION.md": "edbd4a39e5d5776c0342713206b08853b4c98eae11cfa6a29f563ac294478070",
+    "USER_GUIDE.md": "aad588b254df70376532ea3d866b17fc9be083f46105c09ab29e091329d0361a",
+    "config.example.toml": "0baf6c9d5ea9274b013d53ad6044d01a32d8be45491242fa59827e5b51fa906c"
+  }
+}

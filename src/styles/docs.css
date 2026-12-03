@@ -1,0 +1,276 @@
+/* Guide typography shared by the documentation routes */
+.docs-hero {
+  padding: var(--space-16) 0 var(--space-8);
+}
+.docs-hero h1,
+.guide h1 {
+  font-size: clamp(2.35rem, 6.5vw, 5rem);
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0 0 var(--space-4);
+}
+.docs-hero h1 {
+  font-size: var(--type-section);
+}
+.docs-hero > p {
+  max-width: 45ch;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+}
+.docs-search {
+  max-width: 42rem;
+  margin-top: var(--space-8);
+}
+.docs-search label,
+.docs-result-status {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: var(--type-control);
+  font-weight: 550;
+}
+.docs-search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding-inline: var(--space-4) var(--space-2);
+  border: 1px solid var(--edge);
+  border-radius: 0.8rem;
+  background: var(--background-secondary);
+  color: var(--accent);
+}
+.docs-search-field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.docs-search-field input {
+  scroll-margin-top: var(--space-6);
+  min-width: 0;
+  min-height: 52px;
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+}
+.docs-search-field input::placeholder {
+  color: var(--muted);
+}
+.docs-search-field input::-webkit-search-cancel-button {
+  display: none;
+}
+.docs-index {
+  padding-bottom: var(--space-16);
+}
+.docs-directory {
+  border-top: 1px solid var(--line);
+}
+.docs-directory-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-8);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+.docs-directory-group h2 {
+  margin: 0 0 var(--space-1);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -0.045em;
+}
+.docs-directory-group h2 a:hover,
+.docs-directory-group li a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.docs-directory-group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.docs-directory-group li a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--type-control);
+  font-weight: 550;
+}
+.docs-status {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--background-secondary);
+}
+.docs-status strong {
+  color: var(--ink);
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 49rem);
+  gap: clamp(var(--space-6), 5vw, var(--space-16));
+  align-items: start;
+  padding-block: var(--space-16);
+}
+.guide-sidebar {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-2));
+  max-height: calc(100svh - 7rem);
+  overflow: auto;
+}
+.guide-sidebar nav {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+}
+.guide-nav-details summary {
+  display: none;
+}
+.guide-sidebar .guide-search-link {
+  margin-bottom: var(--space-2);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.guide-contents {
+  border-block: 1px solid var(--line);
+  padding-block: var(--space-4);
+}
+.guide-contents ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.guide-contents a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: var(--type-control);
+}
+.guide-sidebar a {
+  min-height: 44px;
+  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  border-radius: 0.5rem;
+}
+.guide-sidebar a:hover,
+.guide-sidebar a[aria-current="page"] {
+  color: var(--text-primary);
+  background: var(--background-secondary);
+}
+.guide .breadcrumb {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  font-size: var(--type-control);
+  color: var(--muted);
+}
+.guide .lead {
+  font-size: 1.18rem;
+  margin-bottom: var(--space-6);
+}
+.guide .breadcrumb:hover {
+  text-decoration: underline;
+}
+.guide li + li {
+  margin-top: var(--space-2);
+}
+.guide-contents li + li {
+  margin: 0;
+}
+.guide h2 {
+  margin: var(--space-8) 0 var(--space-3);
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+.guide h3 {
+  margin-bottom: var(--space-2);
+}
+.guide p,
+.guide ul,
+.guide ol {
+  color: var(--muted);
+  line-height: 1.5;
+  margin-block: var(--space-2) var(--space-4);
+}
+.guide a:not(.button):not(.breadcrumb) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+.guide pre,
+.guide :not(pre) > code {
+  background: var(--recess);
+  border-radius: 0.45rem;
+  color: var(--ink);
+}
+.guide pre {
+  overflow: auto;
+  padding: var(--space-4);
+  font-size: var(--type-control);
+  line-height: 1.5;
+}
+.guide :not(pre) > code {
+  padding: 0.2em 0.35em;
+  overflow-wrap: anywhere;
+}
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-control);
+  line-height: 1.5;
+}
+.guide td,
+.guide th {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.guide th {
+  background: var(--background-secondary);
+}
+.guide .source-note {
+  margin-top: var(--space-8);
+  font-size: var(--type-control);
+}
+@media (max-width: 760px) {
+  .guide-layout,
+  .docs-directory-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-layout {
+    gap: var(--space-4);
+    padding-block: var(--space-8) var(--space-16);
+  }
+  .guide-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .guide-nav-details {
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--background-secondary);
+  }
+  .guide-nav-details summary {
+    display: list-item;
+    cursor: pointer;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    font-weight: 600;
+  }
+  .docs-directory-group {
+    gap: var(--space-2);
+  }
+  .docs-hero {
+    padding-top: var(--space-12);
+  }
+}

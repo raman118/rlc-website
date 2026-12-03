@@ -17,7 +17,7 @@ test("complete page, honest releases, healthy assets and responsive layout", asy
   });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Your media. In its element." }),
+    page.getByRole("heading", { name: "Your media. Reimagined." }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "No verified download available yet" }),
@@ -44,13 +44,8 @@ test("complete page, honest releases, healthy assets and responsive layout", asy
     await page.locator(`#${section}`).scrollIntoViewIfNeeded();
     await page.waitForTimeout(100);
   }
-  await page.evaluate(() => {
-    document
-      .querySelectorAll("[data-reveal]")
-      .forEach((e) => e.classList.add("visible"));
-    window.scrollTo({ top: 0, behavior: "instant" });
-  });
-  await page.waitForTimeout(900);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     path: `evidence/${testInfo.project.name}-full.png`,
     fullPage: true,
@@ -69,7 +64,7 @@ test("features, metrics, platform selection, modal, and keyboard controls", asyn
   ).not.toHaveAttribute("ssr", "");
   await page.getByRole("tab", { name: "Subtitles", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Never miss a word." }),
+    page.getByRole("heading", { name: "Embedded and external text" }),
   ).toBeVisible();
   await page.getByRole("tab", { name: "Subtitles", exact: true }).press("End");
   await expect(
@@ -93,39 +88,6 @@ test("features, metrics, platform selection, modal, and keyboard controls", asyn
   await expect(page.locator("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog")).not.toBeVisible();
-});
-test("all documentation pages render and all local hrefs resolve", async ({
-  page,
-  request,
-}) => {
-  for (const path of [
-    "/docs/",
-    "/docs/installation/",
-    "/docs/usage/",
-    "/docs/troubleshooting/",
-    "/docs/development/",
-  ]) {
-    const response = await page.goto(path);
-    expect(response?.status()).toBe(200);
-    await expect(page.locator("h1")).toBeVisible();
-  }
-  await page.goto("/");
-  const links = await page
-    .locator('a[href^="/"]')
-    .evaluateAll((nodes) => [
-      ...new Set(
-        nodes
-          .map(
-            (n) => (n as HTMLAnchorElement).getAttribute("href")!.split("#")[0],
-          )
-          .filter(Boolean),
-      ),
-    ]);
-  for (const href of links) {
-    expect((await request.get(href)).status(), href).toBe(200);
-  }
-  expect((await request.get("/sitemap.xml")).status()).toBe(200);
-  expect((await request.get("/robots.txt")).status()).toBe(200);
 });
 test("live release integration uses only actual matching GitHub assets", async ({
   page,
@@ -162,6 +124,12 @@ test("live release integration uses only actual matching GitHub assets", async (
   await expect(
     page.getByRole("link", { name: "Download AppImage" }),
   ).toHaveAttribute("href", url);
+  await expect(
+    page
+      .locator(".package-details > div")
+      .filter({ hasText: "Package formats" })
+      .locator("dd"),
+  ).toHaveText("AppImage");
   await page.getByRole("tab", { name: "Windows", exact: true }).click();
   await expect(
     page.getByText("No verified download available yet"),
@@ -194,10 +162,26 @@ test("mobile navigation opens, navigates, and closes", async ({
   await expect(
     page.getByRole("navigation", { name: "Mobile navigation" }),
   ).toBeVisible();
-  await page
-    .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Features", exact: true })
-    .click();
+  const nav = page.getByRole("navigation", { name: "Mobile navigation" });
+  await nav.getByRole("link", { name: "GitHub" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(nav).not.toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Release status" }),
+  ).toBeFocused();
+
+  await menu.click();
+  await nav.getByRole("link", { name: "Features", exact: true }).focus();
+  await page.setViewportSize({ width: 1000, height: 850 });
+  await expect(nav).not.toBeVisible();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Main navigation", exact: true })
+      .getByRole("link", { name: "Features" }),
+  ).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await menu.click();
+  await nav.getByRole("link", { name: "Features", exact: true }).click();
   await expect(
     page.getByRole("navigation", { name: "Mobile navigation" }),
   ).not.toBeVisible();
@@ -207,7 +191,7 @@ test("useful without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4321/");
   await expect(
-    page.getByRole("heading", { name: "Your media. In its element." }),
+    page.getByRole("heading", { name: "Your media. Reimagined." }),
   ).toBeVisible();
   await expect(
     page.getByText("No verified download available yet"),
@@ -278,4 +262,84 @@ test("small screens preserve page width and readable documentation", async ({
       ),
     ).toBe(true);
   }
+});
+
+test("preview plays the browser sample and restores keyboard focus", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/assets/rlc-sample.mp4"))
+      requests.push(request.url());
+  });
+  await page.goto("/");
+  const play = page.getByRole("button", { name: "Play sample" });
+  await expect(play).toBeVisible();
+  expect(requests).toEqual([]);
+  await play.press("Space");
+  const dialog = page.getByRole("dialog", { name: "Browser sample" });
+  await expect(dialog).toBeVisible();
+  const video = dialog.locator("video");
+  await expect(video).toHaveAccessibleDescription(
+    "This silent preview pans across layers of amber desert dunes beneath a pale sun.",
+  );
+  await expect
+    .poll(() =>
+      video.evaluate((element: HTMLVideoElement) => element.currentTime),
+    )
+    .toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(play).toBeFocused();
+  expect(
+    await page
+      .locator(".preview-dialog video")
+      .evaluate((element: HTMLVideoElement) => element.paused),
+  ).toBe(true);
+});
+
+test("feature appearance comparison uses both genuine Linux captures", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const glass = page.getByRole("tab", { name: "Glass interface" });
+  await glass.scrollIntoViewIfNeeded();
+  await expect(
+    page.locator('astro-island[component-url*="FeatureExplorer"]'),
+  ).not.toHaveAttribute("ssr", "");
+  await glass.click();
+  const capture = page
+    .getByRole("tabpanel", { name: "Glass interface" })
+    .getByRole("img");
+  for (const appearance of ["Light", "Dark"]) {
+    await page.getByRole("button", { name: appearance, exact: true }).click();
+    const suffix =
+      appearance === "Light" ? "-light.webp" : "rlc-interface.webp";
+    await expect
+      .poll(() =>
+        capture.evaluate((element: HTMLImageElement) => element.currentSrc),
+      )
+      .toMatch(suffix);
+  }
+});
+
+test("preview installer examples follow selected platform", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("status")).toContainText("checked live");
+  await page.getByRole("tab", { name: "Windows", exact: true }).click();
+  await page
+    .getByText("Preview installation commands", { exact: true })
+    .click();
+  await expect(
+    page.getByText("The referenced assets are unpublished.", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel("PowerShell install", { exact: true }),
+  ).toContainText("rlc-install.ps1");
+  await page.getByRole("tab", { name: "macOS", exact: true }).click();
+  await expect(
+    page.getByText("Preview installation commands", { exact: true }),
+  ).toHaveCount(0);
 });

@@ -1,58 +1,103 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { docs, source } from "../../data/project";
+import { docs, localReference, repo, source } from "../../data/project";
 export function getStaticPaths() {
   return docs.map((doc) => ({ params: { slug: doc.slug }, props: { doc } }));
 }
 const { doc } = Astro.props;
-const slug = Astro.params.slug;
-const titles: Record<string, string> = {
-  installation: "Installation",
-  usage: "Make yourself at home",
-  troubleshooting: "When play needs a hand",
-  development: "Build something good",
-};
+const slug = doc.slug;
 ---
 
 <Layout
-  title={`${titles[slug!]} — RLC Documentation`}
+  title={`${doc.title} — RLC Documentation`}
   path={`/docs/${slug}/`}
   description={doc.description}
 >
   <div class="guide-layout wrap">
-    <aside class="guide-sidebar" aria-label="Documentation">
-      <span>DOCUMENTATION</span>
-      <a href="/docs/">Overview</a>
-      {docs.map((d) => (
-        <a
-          href={`/docs/${d.slug}/`}
-          aria-current={d.slug === slug ? "page" : undefined}
-        >
-          {d.title}
-        </a>
-      ))}
+    <aside class="guide-sidebar">
+      <details open class="guide-nav-details">
+        <summary>All guides</summary>
+        <nav aria-label="Documentation">
+          <a class="guide-search-link" href="/docs/#doc-search">
+            Search documentation
+          </a>
+          {docs.map((guide) => (
+            <a
+              href={`/docs/${guide.slug}/`}
+              aria-current={guide.slug === slug ? "page" : undefined}
+            >
+              {guide.title}
+            </a>
+          ))}
+        </nav>
+      </details>
     </aside>
     <article class="guide">
       <a class="breadcrumb" href="/docs/">
-        RLC handbook /
+        Documentation
       </a>
-      <h1>{titles[slug!]}</h1>
+      <h1>{doc.title}</h1>
       <p class="lead">{doc.description}</p>
+      <nav aria-label="On this page" class="guide-contents">
+        <span>On this page</span>
+        <ul>
+          {doc.topics.map((topic) => (
+            <li>
+              <a href={`#${topic.id}`}>{topic.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {slug === "getting-started" && (
+        <>
+          <h2 id="availability">Where RLC runs</h2>
+          <p>
+            RLC 0.1.0 is a development build for local audio and video. Linux
+            x86_64 has been exercised locally. Windows and macOS have packaging
+            tooling and await native playback verification.
+          </p>
+          <p>
+            Check the <a href="/#downloads">release status</a> for published
+            packages. Developers can use the{" "}
+            <a href="/docs/installation/#source-build">source-build guide</a> to
+            run a local Linux build.
+          </p>
+          <h2 id="first-play">Open a local file</h2>
+          <ol>
+            <li>
+              Launch the desktop app or run <code>rlc gui</code>.
+            </li>
+            <li>
+              Choose <strong>Open file</strong> or drop a media file onto the
+              window.
+            </li>
+            <li>
+              Move the pointer to reveal the playback dock. Use <kbd>Space</kbd>{" "}
+              to pause or resume when no control is focused.
+            </li>
+          </ol>
+          <p>
+            Continue with{" "}
+            <a href="/docs/usage/#shortcuts">keyboard shortcuts</a>,{" "}
+            <a href="/docs/usage/#subtitles">subtitles</a>, or{" "}
+            <a href="/docs/usage/#playlists">playlists</a>.
+          </p>
+        </>
+      )}
       {slug === "installation" && (
         <>
           <div class="docs-status">
             <p>
               <strong>Before you download.</strong> No stable GitHub Release was
-              published at the December 1, 2026 check. Production release
+              published at the December 3, 2026 check. Production release
               approval is pending. The homepage checks GitHub for newer stable
               release assets when available.
             </p>
           </div>
-          <h2>Choose your platform</h2>
+          <h2 id="platforms">Choose your platform</h2>
           <p>
-            RLC’s distribution tooling creates prebuilt packages. This is
-            different from a published, tested release. Read the package’s
-            release notes and platform requirements before installing.
+            Package tooling targets the formats below. Read the release notes
+            and measured runtime requirements when packages become available.
           </p>
           <table>
             <thead>
@@ -65,13 +110,13 @@ const titles: Record<string, string> = {
             <tbody>
               <tr>
                 <td>Linux x86_64</td>
-                <td>AppImage, DEB, RPM, tar.gz</td>
+                <td>AppImage, DEB, RPM, tar.gz, Pacman</td>
                 <td>Local payload playback exercised</td>
               </tr>
               <tr>
                 <td>Linux Flatpak</td>
                 <td>Bundle and manifest</td>
-                <td>Build/install unverified</td>
+                <td>Local install, playback, and removal exercised</td>
               </tr>
               <tr>
                 <td>Windows x64</td>
@@ -85,7 +130,7 @@ const titles: Record<string, string> = {
               </tr>
             </tbody>
           </table>
-          <h2>When an approved release is available</h2>
+          <h2 id="approved-release">Install an approved package</h2>
           <ol>
             <li>
               Open{" "}
@@ -108,9 +153,10 @@ const titles: Record<string, string> = {
               release’s measured glibc requirements.
             </li>
             <li>
-              For Windows and macOS, wait for native verification and
-              appropriate signing. Do not disable platform security protections
-              to launch development packages.
+              For Windows, choose the signed EXE or MSI, or extract the full
+              portable ZIP with its DLLs. For macOS, choose the notarized DMG
+              matching Intel or Apple Silicon and move RLC.app to Applications.
+              Both platforms await native verification and release approval.
             </li>
           </ol>
           <p>
@@ -118,7 +164,13 @@ const titles: Record<string, string> = {
             No package manager command on this site implies a published registry
             listing.
           </p>
-          <h2>Build from source today</h2>
+          <p>
+            Linux AppImage builds need compatible C/C++ runtimes, ALSA, graphics
+            drivers and fonts. Flatpak uses the Freedesktop 25.08 runtime. macOS
+            tooling targets 15 or later. Desktop Windows requirements await
+            device testing.
+          </p>
+          <h2 id="source-build">Build from source</h2>
           <p>
             This is a developer workflow. Install the Rust toolchain and native
             platform dependencies from the{" "}
@@ -136,36 +188,32 @@ const titles: Record<string, string> = {
             and libclang. Windows/macOS development requires platform-specific
             dependencies; their playback is not yet verified.
           </p>
-          <h2>Configuration & removal</h2>
-          <p>
-            RLC reads configuration without writing it. Defaults work without a
-            config file. On Linux, the default location is{" "}
-            <code>~/.config/rlc/config.toml</code>. Use <code>--config</code> to
-            select an explicit file.
-          </p>
+          <h2 id="removal">Remove RLC</h2>
           <p>
             Remove an AppImage by deleting the file; remove an installed package
             through its package manager or uninstaller. Uninstallation preserves
             user configuration. Read the complete{" "}
-            <a href={source("docs/DISTRIBUTION.md")}>distribution guide</a> for
-            runtime requirements, removal, signing, and current release gates.
+            <a href={localReference("DISTRIBUTION.md")}>distribution guide</a>{" "}
+            for runtime requirements, removal, signing, and current release
+            gates.
           </p>
         </>
       )}
       {slug === "usage" && (
         <>
-          <h2>Your first press of play</h2>
+          <h2 id="playback">Playback controls</h2>
           <p>
-            Run <code>rlc</code> or <code>rlc gui</code> to open the empty
-            player. Enter a local file path and choose Open, or drop a media
-            file onto the window. RLC plays local regular files; network
-            streaming is not implemented.
+            Run <code>rlc</code> or <code>rlc gui</code> to open the welcome
+            screen. Browse with <strong>Open file</strong>, drop a local file,
+            or reopen a recent title. The dock includes seeking, five-second
+            skips, volume and mute, speed, track selection, and fullscreen.
+            During playback it hides after inactivity.
           </p>
           <pre
             tabindex="0"
             aria-label="Command example"
           ><code>{`rlc gui /path/to/movie.mkv\nrlc play /path/to/movie.mkv\nrlc audio /path/to/audio.flac`}</code></pre>
-          <h2>Keep your hands on the keyboard</h2>
+          <h2 id="shortcuts">Keyboard shortcuts</h2>
           <p>Shortcuts apply while text input is not focused.</p>
           <table>
             <thead>
@@ -179,7 +227,9 @@ const titles: Record<string, string> = {
                 <td>
                   <kbd>Space</kbd>
                 </td>
-                <td>Pause / resume</td>
+                <td>
+                  Activate the focused control, or pause / resume playback
+                </td>
               </tr>
               <tr>
                 <td>
@@ -201,18 +251,39 @@ const titles: Record<string, string> = {
               </tr>
               <tr>
                 <td>
-                  <kbd>Q</kbd> <kbd>Esc</kbd>
+                  <kbd>Q</kbd>
                 </td>
                 <td>Quit</td>
               </tr>
+              <tr>
+                <td>
+                  <kbd>Esc</kbd>
+                </td>
+                <td>
+                  Dismiss an overlay, exit fullscreen, or quit when the player
+                  is already clear
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <kbd>Ctrl+O</kbd> / <kbd>Command+O</kbd>
+                </td>
+                <td>Open a file</td>
+              </tr>
+              <tr>
+                <td>
+                  <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd>
+                </td>
+                <td>Move between controls</td>
+              </tr>
             </tbody>
           </table>
-          <h2>Subtitles that follow along</h2>
+          <h2 id="subtitles">Subtitles</h2>
           <p>
-            Use external SRT or ASS/SSA text subtitles, or select an embedded
-            text track in the subtitle selector. Enter the subtitle path and
-            choose Load subtitles, or drop a subtitle file on the player. Bitmap
-            subtitles are not implemented.
+            Choose <strong>Load subtitle file</strong> in the dock’s subtitle
+            menu or drop an external SRT or ASS/SSA file onto the player. Choose
+            an embedded text track from the same menu. RLC supports text
+            subtitles.
           </p>
           <pre
             tabindex="0"
@@ -222,7 +293,7 @@ const titles: Record<string, string> = {
             Embedded text tracks are loaded using a bounded background scan.
             Subtitle cues follow the media clock through seeks and pauses.
           </p>
-          <h2>Playlists & audio tracks</h2>
+          <h2 id="playlists">Playlists and audio tracks</h2>
           <p>
             M3U and M3U8 playlists resolve relative local paths and advance at
             the end of a file. The window remains open when the final item ends.
@@ -235,14 +306,37 @@ const titles: Record<string, string> = {
           <p>
             For media information without playback, use{" "}
             <code>rlc info /path/to/movie.mkv</code>. See the complete{" "}
-            <a href={source("docs/USER_GUIDE.md")}>user guide</a> for
+            <a href={localReference("USER_GUIDE.md")}>user guide</a> for
             configuration and command details.
+          </p>
+          <h2 id="configuration">Configuration and appearance</h2>
+          <p>
+            Open Settings to choose System, Light or Dark appearance, or enable
+            Reduce motion, Reduce transparency and High contrast. RLC stores
+            these preferences and up to six recently played paths in{" "}
+            <code>recent.toml</code>. Use <strong>Clear recently played</strong>{" "}
+            to remove stored paths.
+          </p>
+          <p>
+            RLC reads <code>config.toml</code> at launch. On Linux it lives in{" "}
+            <code>$XDG_CONFIG_HOME/rlc/</code>, falling back to{" "}
+            <code>~/.config/rlc/</code>. An explicit <code>[interface]</code>{" "}
+            section takes precedence over saved appearance. The{" "}
+            <code>play</code> and <code>playlist</code> commands accept{" "}
+            <code>--config</code>.
+          </p>
+          <p>
+            See{" "}
+            <a href={localReference("config.example.toml")}>
+              the example configuration
+            </a>{" "}
+            for window size, pause, volume, repeat and interface settings.
           </p>
         </>
       )}
       {slug === "troubleshooting" && (
         <>
-          <h2>Start with the file</h2>
+          <h2 id="file">Check the media file</h2>
           <p>
             Use a local regular audio or video file. Network URLs, devices, and
             special files are outside the current input scope. Run a probe first
@@ -252,7 +346,7 @@ const titles: Record<string, string> = {
             tabindex="0"
             aria-label="Command example"
           ><code>rlc info /path/to/movie.mkv</code></pre>
-          <h2>No audio or no window?</h2>
+          <h2 id="audio-window">Audio and display</h2>
           <p>
             Check that the desktop session has a working output device and
             graphics drivers. The Linux build uses cpal for audio and wgpu for
@@ -264,14 +358,14 @@ const titles: Record<string, string> = {
             operating system, graphics backend, build revision, and whether the
             problem reproduces with a small, non-private local sample.
           </p>
-          <h2>Subtitles are missing</h2>
+          <h2 id="missing-subtitles">Subtitles are missing</h2>
           <p>
             Confirm the track is text-based SRT or ASS/SSA; bitmap subtitles are
             not implemented. Select the desired embedded track, or explicitly
             load an external file. Embedded tracks require a background scan, so
             they may not appear immediately.
           </p>
-          <h2>Hardware decoding isn’t active</h2>
+          <h2 id="hardware-decoding">Hardware decoding</h2>
           <p>
             VAAPI is optional and requires a build with the <code>vaapi</code>{" "}
             feature and a compatible Linux device and codec. Failure to
@@ -288,7 +382,7 @@ const titles: Record<string, string> = {
             before wgpu presentation; this is not zero-copy, and lower CPU usage
             is not guaranteed.
           </p>
-          <h2>Known boundaries</h2>
+          <h2 id="known-limits">Known limitations</h2>
           <ul>
             <li>Windows and macOS playback are unverified.</li>
             <li>
@@ -301,7 +395,7 @@ const titles: Record<string, string> = {
               isolation and subtitle stress behavior.
             </li>
           </ul>
-          <h2>Report a reproducible issue</h2>
+          <h2 id="issue-report">Report an issue</h2>
           <p>
             Search{" "}
             <a href="https://github.com/raman118/rlc/issues">GitHub Issues</a>{" "}
@@ -324,7 +418,7 @@ const titles: Record<string, string> = {
       )}
       {slug === "development" && (
         <>
-          <h2>Small crates. Clear responsibilities.</h2>
+          <h2 id="architecture">Architecture</h2>
           <p>
             RLC is an original Rust implementation inspired by VLC architecture.
             It uses FFmpeg for demuxing and decoding, cpal for audio, winit/wgpu
@@ -375,7 +469,7 @@ const titles: Record<string, string> = {
             stay outside core, and native unsafe code belongs at documented FFI
             boundaries.
           </p>
-          <h2>The media pipeline</h2>
+          <h2 id="media-pipeline">The media pipeline</h2>
           <p>
             A local regular file flows through a demux worker into bounded audio
             and video packet queues. Separate decoder workers feed the PCM ring
@@ -383,7 +477,7 @@ const titles: Record<string, string> = {
             Controls travel separately so full media queues cannot indefinitely
             prevent cancellation.
           </p>
-          <h2>Build & validate</h2>
+          <h2 id="validation">Build and validate</h2>
           <p>
             Follow the{" "}
             <a href={source("docs/DEVELOPMENT.md")}>developer guide</a> for
@@ -399,7 +493,7 @@ const titles: Record<string, string> = {
             has known failures; see the dated audit instead of assuming all CI
             is green.
           </p>
-          <h2>Your first contribution</h2>
+          <h2 id="contributing">Contribution guidelines</h2>
           <ol>
             <li>
               Read <a href={source("CONTRIBUTING.md")}>CONTRIBUTING.md</a>, the{" "}
@@ -427,13 +521,53 @@ const titles: Record<string, string> = {
           </p>
         </>
       )}
+      {slug === "project" && (
+        <>
+          <h2 id="roadmap">Roadmap</h2>
+          <p>
+            The project prioritizes native media parsing containment, dependency
+            maintenance and distribution compliance. Playback reliability and
+            native Windows and macOS validation follow.
+          </p>
+          <p>
+            Dates and platform availability depend on verification. See the{" "}
+            <a href={source("ROADMAP.md")}>project roadmap</a> and{" "}
+            <a href={`${repo}/issues`}>open issues</a> for evidence and
+            proposals.
+          </p>
+          <h2 id="changelog">Changelog</h2>
+          <p>
+            <strong>0.1.0 development workspace.</strong> Local changes include
+            a floating playback dock, appearance settings, recent files, and a
+            playlist panel. Earlier unreleased work includes the Rust playback
+            pipeline, subtitle support, seeking and package tooling.
+          </p>
+          <p>
+            Read the <a href={source("CHANGELOG.md")}>archived changelog</a> for
+            earlier workspace entries. Published versions and assets appear on{" "}
+            <a href={`${repo}/releases`}>GitHub Releases</a>.
+          </p>
+        </>
+      )}
       <p class="source-note">
-        Verified against the inspected RLC checkout, based on{" "}
-        <a href={source("README.md")}>3a7b902</a> (including local documentation
-        updates) · December 1, 2026. Platform goals are distinct from tested
-        behavior. For the latest changes, check the{" "}
-        <a href="https://github.com/raman118/rlc">source repository</a>.
+        See the dated{" "}
+        <a href={localReference("provenance.json")}>December 3 reference</a>,
+        the <a href={source("provenance.json")}>December 1 archive</a>, and the{" "}
+        <a href={repo}>RLC source repository</a>.
       </p>
     </article>
   </div>
 </Layout>
+
+<script>
+  const viewport = matchMedia("(max-width: 760px)");
+  const navigation =
+    document.querySelector<HTMLDetailsElement>(".guide-nav-details");
+  if (navigation) {
+    const update = () => {
+      navigation.open = !viewport.matches;
+    };
+    update();
+    viewport.addEventListener("change", update);
+  }
+</script>

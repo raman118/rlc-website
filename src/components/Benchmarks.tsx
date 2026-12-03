@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import benchmark from "../data/benchmark.json";
 const median = (values: number[]) =>
   [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -10,7 +9,6 @@ const players = [
 ];
 export default function Benchmarks() {
   const [metric, setMetric] = useState<"memory" | "cpu">("memory");
-  const reduced = useReducedMotion();
   const values = players.map((p) => {
     const runs = benchmark.selected_runs.filter((r) => r.player === p.id);
     return {
@@ -29,7 +27,7 @@ export default function Benchmarks() {
           {metric === "memory" ? "Median peak memory" : "Median process CPU"}
           <small>Lower is better</small>
         </span>
-        <div className="segmented" aria-label="Benchmark metric">
+        <div className="segmented" role="group" aria-label="Benchmark metric">
           <button
             aria-pressed={metric === "memory"}
             onClick={() => setMetric("memory")}
@@ -47,20 +45,13 @@ export default function Benchmarks() {
       <div className="chart-rows" aria-live="polite">
         {values.map((p) => (
           <div className={`chart-row ${p.ours ? "ours" : ""}`} key={p.id}>
-            <span className="chart-player">
-              {p.ours && (
-                <img src="/assets/rlc-icon.svg" width="24" height="24" alt="" />
-              )}
-              {p.label}
-            </span>
-            <div className="bar-track">
-              <motion.div
-                initial={false}
-                animate={{
+            <span className="chart-player">{p.label}</span>
+            <div className="bar-track" aria-hidden="true">
+              <div
+                className="bar"
+                style={{
                   width: `${(p.value / (metric === "memory" ? 340 : 40)) * 100}%`,
                 }}
-                transition={{ duration: reduced ? 0 : 0.5 }}
-                className="bar"
               />
             </div>
             <span className="chart-value">
@@ -75,8 +66,8 @@ export default function Benchmarks() {
         <span>{metric === "memory" ? "340 MiB" : "40% · 100% = one core"}</span>
       </div>
       <p className="chart-note">
-        RLC uses less peak memory and more CPU in this sample. One short clip
-        does not establish broad performance parity.
+        RLC used less peak memory and more CPU in these runs. Results apply to
+        this clip and setup.
       </p>
     </div>
   );
